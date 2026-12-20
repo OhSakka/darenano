@@ -16,7 +16,7 @@ Las reglas completas están en la app.
 
 ## Modo en línea
 
-Usa Firebase Realtime Database con inicio de sesión anónimo. La configuración web del proyecto va en `game/firebase-config.json` (campos `apiKey`, `authDomain`, `databaseURL`, `projectId`, `appId`) y las reglas de seguridad están en `database.rules.json`. Sin ese archivo, la app compila solo con el modo en persona.
+Usa Firebase Realtime Database con inicio de sesión anónimo. La configuración web del proyecto se guarda como secreto del repositorio (`FIREBASE_CONFIG`, con `apiKey`, `authDomain`, `databaseURL`, `projectId` y `appId`) y la compilación la escribe en `game/firebase-config.json`, que nunca se sube. Para compilar en local se crea ese archivo a mano. Las reglas de seguridad están en `database.rules.json`. Sin configuración, la app compila solo con el modo en persona.
 
 ## Rondas
 
