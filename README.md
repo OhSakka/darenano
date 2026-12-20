@@ -8,7 +8,15 @@ El APK más reciente está en **Releases**. Las versiones nuevas se instalan enc
 
 ## Partidas de dos
 
-Un celular crea la partida y muestra un código. El otro lo ingresa, recibe un código de confirmación y con eso quedan conectados. Las reglas completas están en la app.
+**En línea:** un celular crea la sala y el otro entra con el código. Las preguntas van por chat y los turnos, el tiempo y el puntaje se sincronizan solos.
+
+**En persona:** funciona sin internet. Un celular crea la partida, el otro ingresa el código y devuelve un código de confirmación. Cada celular registra los turnos.
+
+Las reglas completas están en la app.
+
+## Modo en línea
+
+Usa Firebase Realtime Database con inicio de sesión anónimo. La configuración web del proyecto va en `game/firebase-config.json` (campos `apiKey`, `authDomain`, `databaseURL`, `projectId`, `appId`) y las reglas de seguridad están en `database.rules.json`. Sin ese archivo, la app compila solo con el modo en persona.
 
 ## Rondas
 
