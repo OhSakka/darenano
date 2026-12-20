@@ -458,7 +458,7 @@ const ROUND_COUNTS=[5,10,15,20,30,0];
 const ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const CODE_LENGTH=7;
 const SOLO_BASE=3,SOLO_STEP=0.5,SOLO_TRIES=3,SOLO_CLUES=4;
-const STOPWORDS=new Set(['el','la','los','las','de','del','sr','mr','dr','senor','capitan','rey','reina','maestro','profesor','agente','jefe','conde','princesa','pato','gato','conejo','osito','mujer','hombre','doctor','senorita']);
+const STOPWORDS=new Set(['el','la','lo','los','las','un','una','de','del','y','the','of','sr','mr','dr','senor','capitan','rey','reina','maestro','profesor','agente','jefe','conde','princesa','pato','gato','conejo','osito','mujer','hombre','doctor','senorita']);
 const SPOILER_NOTE='Excluye rondas que revelan detalles de la trama';
 const categoryKeys=CATEGORIES.map(c=>c[0]);
 const $=id=>document.getElementById(id);
@@ -723,12 +723,31 @@ function startSolo(cfg){
 function soloTarget(){const row=ROUNDS[game.order[game.index]],s=game.sides[game.index];return{row,name:s?row[5]:row[2],origin:s?row[6]:row[3],cat:s?row[7]:row[4],partner:s?row[2]:row[5],partnerOrigin:s?row[3]:row[6]}}
 const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 function distance(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
-function matches(guess,name){
-  const g=normalize(guess),n=normalize(name);
-  if(!g)return false;
-  if(g===n||distance(g,n)<=Math.max(1,Math.floor(n.length/7)))return true;
-  const words=n.split(' ').filter(w=>w.length>=4&&!STOPWORDS.has(w));
-  return n.includes(' ')&&words.some(w=>w===g||(w.length>=6&&distance(w,g)<=1));
+function tokens(s){const all=normalize(s).split(' ').filter(t=>t.length>=2),kept=all.filter(t=>!STOPWORDS.has(t));return kept.length?kept:all}
+const tolerance=word=>word.length>=8?2:word.length>=4?1:0;
+function close(a,b){return a===b||(Math.abs(a.length-b.length)<=tolerance(b)&&distance(a,b)<=tolerance(b))}
+function fullMatch(guess,name){
+  const g=normalize(guess).replace(/ /g,''),n=normalize(name).replace(/ /g,'');
+  return!!g&&close(g,n);
+}
+function partialMatch(guess,name){
+  const nameWords=tokens(name),guessWords=tokens(guess);
+  if(!nameWords.length||!guessWords.length)return 0;
+  let exact=true;
+  const found=guessWords.map(g=>{
+    const same=nameWords.find(n=>n===g);
+    if(same)return same;
+    exact=false;
+    return nameWords.find(n=>close(g,n)||(g.length>=4&&n.startsWith(g)&&g.length>=n.length*.6));
+  });
+  if(!found.every(Boolean)||!found.some(w=>w.length>=4||w===nameWords[0]))return 0;
+  return exact?2:1;
+}
+function matches(guess,name,partner){
+  if(fullMatch(guess,name))return true;
+  const own=partialMatch(guess,name);
+  if(!own)return false;
+  return!(partner&&(fullMatch(guess,partner)||partialMatch(guess,partner)>=own));
 }
 const soloWorth=r=>Math.max(SOLO_STEP,SOLO_BASE-SOLO_STEP*(r.clues+r.misses));
 function clueList(t,count){
@@ -766,7 +785,7 @@ $('guessForm').addEventListener('submit',e=>{
   $('guessError').textContent='';
   if(!value.trim()||r.done)return;
   $('guessInput').value='';
-  if(matches(value,t.name)){r.points=soloWorth(r);game.me+=r.points;r.won=true;r.done=true;toast('Correcto')}
+  if(matches(value,t.name,t.partner)){r.points=soloWorth(r);game.me+=r.points;r.won=true;r.done=true;toast('Correcto')}
   else{r.misses++;if(r.misses>=SOLO_TRIES){r.done=true;toast('Sin intentos')}else $('guessError').textContent=`No es. Quedan ${SOLO_TRIES-r.misses} intentos.`}
   saveGame();render();
   if(r.won)bump('soloScore');
@@ -917,7 +936,7 @@ async function sendEvent(e){
   const result=await roomRef(game.code).child('state').transaction(cur=>cur===null?null:applyEvent(JSON.parse(JSON.stringify(cur)),e,ctx));
   return result.committed&&result.snapshot.val()!==null;
 }
-function ownCharacter(){const row=ROUNDS[game.order[room.state.index]];return game.player===1?[row[2],row[3]]:[row[5],row[6]]}
+function ownCharacter(){const row=ROUNDS[game.order[room.state.index]];return game.player===1?[row[2],row[3],row[5]]:[row[5],row[6],row[2]]}
 async function act(type,text){
   if(!room||!room.state)return;
   try{
@@ -925,7 +944,7 @@ async function act(type,text){
     else if(type==='answer'){if(!text.trim())return;if(await sendEvent({type}))await pushMessage('a',text.trim())}
     else if(type==='guess'){
       if(!text.trim())return;
-      const ok=matches(text,ownCharacter()[0]);
+      const own=ownCharacter(),ok=matches(text,own[0],own[2]);
       if(await sendEvent({type,ok})){await pushMessage('g',text.trim(),{ok});composerMode='ask'}
     }
     else if(type==='pass'){if(await sendEvent({type}))await systemMessage(`Jugador ${game.player} pasa el turno`)}
