@@ -1,0 +1,187 @@
+1|Son de color amarillo|Pikachu|Pokémon|vj|Bob Esponja|Bob Esponja|ca
+1|Son animales|Garfield|Garfield|ca|Simba|El Rey León|pe
+1|Usan sombrero|Mario|Super Mario Bros.|vj|Woody|Toy Story|pe
+1|Tienen orejas muy grandes|Mickey Mouse|Disney|ca|Dumbo|Dumbo|pe
+1|Son de color verde|Shrek|Shrek|pe|Hulk|Marvel|co
+1|Saben volar|Superman|DC Comics|co|Goku|Dragon Ball|an
+1|Son robots|WALL-E|WALL-E|pe|Bender|Futurama|ca
+1|Son azules|Sonic|Sonic the Hedgehog|vj|Stitch|Lilo & Stitch|pe
+1|Usan una capa|Batman|DC Comics|co|Harry Potter|Harry Potter|pe
+1|Aparecen en cajas de cereal|Tucán Sam|Froot Loops|ma|Conejo de Trix|Trix|ma
+1|Son reyes o reinas|Elsa|Frozen|pe|Bowser|Super Mario Bros.|vj
+1|Viven en el mar|Nemo|Buscando a Nemo|pe|Ariel|La Sirenita|pe
+1|Son ratones|Jerry|Tom y Jerry|ca|Speedy González|Looney Tunes|ca
+1|Son payasos o bromistas|Joker|DC Comics|co|Ronald McDonald|McDonald's|ma
+1|Les encanta comer|Homero Simpson|Los Simpson|ca|Kirby|Kirby|vj
+1|Tienen bigote|Luigi|Super Mario Bros.|vj|Sr. Monopoly|Monopoly|ma
+1|Son de color rojo|Elmo|Plaza Sésamo|se|Rayo McQueen|Cars|pe
+1|Son perros|Scooby-Doo|Scooby-Doo|ca|Snoopy|Peanuts|ca
+1|Son gatos|Tom|Tom y Jerry|ca|Hello Kitty|Sanrio|ma
+1|Usan lentes|Vilma|Scooby-Doo|ca|Nobita|Doraemon|an
+1|Son princesas|Peach|Super Mario Bros.|vj|Fiona|Shrek|pe
+1|Son juguetes|Buzz Lightyear|Toy Story|pe|Chucky|Chucky: el muñeco diabólico|pe
+1|Tienen superfuerza|Popeye|Popeye el marino|ca|Obélix|Astérix|co
+1|Son ninjas|Naruto|Naruto|an|Leonardo|Las Tortugas Ninja|ca
+1|Son magos o hechiceros|Gandalf|El Señor de los Anillos|pe|Doctor Strange|Marvel|co
+1|Son grandes y peludos|Chewbacca|Star Wars|pe|Sulley|Monsters Inc.|pe
+1|Son comida con vida|M&M Rojo|M&M's|ma|Señor Cara de Papa|Toy Story|pe
+1|Son patos|Pato Donald|Disney|ca|Pato Lucas|Looney Tunes|ca
+1|Son osos|Winnie Pooh|Winnie Pooh|ca|Osito Bimbo|Bimbo|ma
+1|Son felinos con rayas|Tigger|Winnie Pooh|ca|Shere Khan|El libro de la selva|pe
+2|Tienen una cicatriz famosa|Harry Potter|Harry Potter|pe|Zuko|Avatar: la leyenda de Aang|ca
+2|Son huérfanos|Bruce Wayne|DC Comics|co|Naruto|Naruto|an
+2|Perdieron una mano o un brazo|Luke Skywalker|Star Wars|pe|Edward Elric|Fullmetal Alchemist|an
+2|Pueden cambiar de forma|Mística|X-Men|co|Ditto|Pokémon|vj
+2|No hablan con palabras|R2-D2|Star Wars|pe|Pingu|Pingu|ca
+2|Siempre usan casco|Darth Vader|Star Wars|pe|Jefe Maestro|Halo|vj
+2|Son detectives|Sherlock Holmes|Sherlock Holmes|pe|Conan Edogawa|Detective Conan|an
+2|Están hechos de roca|La Cosa|Los 4 Fantásticos|co|Onix|Pokémon|vj
+2|Pueden estirar el cuerpo|Luffy|One Piece|an|Mr. Fantástico|Los 4 Fantásticos|co
+2|Son científicos|Rick Sánchez|Rick y Morty|ca|Doc Brown|Volver al Futuro|pe
+2|Son fantasmas|Gasparín|Gasparín|ca|Boo|Super Mario Bros.|vj
+2|Son dioses|Thor|Marvel|co|Kratos|God of War|vj
+2|Tienen alas|Charizard|Pokémon|vj|Campanita|Peter Pan|pe
+2|Son piratas|Jack Sparrow|Piratas del Caribe|pe|Zoro|One Piece|an
+2|Tienen el pelo blanco|Geralt de Rivia|The Witcher|vj|Kakashi Hatake|Naruto|an
+2|Cargan un caparazón|Maestro Roshi|Dragon Ball|an|Squirtle|Pokémon|vj
+2|Son la cara de un restaurante|Coronel Sanders|KFC|ma|Chuck E. Cheese|Chuck E. Cheese|ma
+2|Usan guantes blancos|Mickey Mouse|Disney|ca|Sonic|Sonic the Hedgehog|vj
+2|Tienen cuatro brazos|Cuatro Brazos|Ben 10|ca|Machamp|Pokémon|vj
+2|Son extraterrestres|Superman|DC Comics|co|Vegeta|Dragon Ball|an
+2|Llevan máscara|Spider-Man|Marvel|co|Scorpion|Mortal Kombat|vj
+2|Pueden volverse invisibles|Mujer Invisible|Los 4 Fantásticos|co|Violeta Parr|Los Increíbles|pe
+2|Son muy rápidos|Flash|DC Comics|co|Correcaminos|Looney Tunes|ca
+2|Duermen todo el tiempo|Snorlax|Pokémon|vj|Garfield|Garfield|ca
+2|Un hechizo los transforma|Kuzco|Las locuras del emperador|pe|Fiona|Shrek|pe
+2|Tienen cola|Goku|Dragon Ball|an|Tails|Sonic the Hedgehog|vj
+2|Pelean con espada|Link|The Legend of Zelda|vj|Mulán|Mulán|pe
+2|Son verdes y pequeños|Yoda|Star Wars|pe|Plankton|Bob Esponja|ca
+2|Tienen un hermano más famoso|Luigi|Super Mario Bros.|vj|Lisa Simpson|Los Simpson|ca
+2|Son reptiles|Godzilla|Godzilla|pe|Rango|Rango|pe
+2|Tienen un sombrero mágico|Mickey (aprendiz de brujo)|Fantasía|pe|Sombrero Seleccionador|Harry Potter|pe
+2|Son mascotas de una marca de bebidas|Kool-Aid Man|Kool-Aid|ma|Osos polares de Coca-Cola|Coca-Cola|ma
+2|Viajan con un dragón|Hipo|Cómo entrenar a tu dragón|pe|Daenerys Targaryen|Game of Thrones|se
+2|Son monstruos azules|Comegalletas|Plaza Sésamo|se|Sulley|Monsters Inc.|pe
+3|Su poder no tiene límites|Dr. Manhattan|Watchmen|co|Zeno-sama|Dragon Ball Super|an
+3|Tienen un ojo especial|Sasuke Uchiha|Naruto|an|Ojoloco Moody|Harry Potter|pe
+3|Son esqueletos|Héctor|Coco|pe|Sans|Undertale|vj
+3|Son de color morado|Thanos|Marvel|co|Gengar|Pokémon|vj
+3|Llevan sombrero de paja|Luffy|One Piece|an|Espantapájaros|El Mago de Oz|pe
+3|Nacieron en un laboratorio|Stitch|Lilo & Stitch|pe|Cell|Dragon Ball Z|an
+3|Tienen un brazo de metal|Bucky Barnes|Marvel|co|Jax|Mortal Kombat|vj
+3|Ayudaban en la computadora|Clippy|Microsoft Office|ma|Tux|Linux|ma
+3|Esconden su identidad|El Zorro|El Zorro|pe|Sailor Moon|Sailor Moon|an
+3|Son líderes de un equipo|Optimus Prime|Transformers|pe|Profesor X|X-Men|co
+3|Tienen que ver con la basura|Óscar el Gruñón|Plaza Sésamo|se|Grimer|Pokémon|vj
+3|Un anillo es clave en su historia|Linterna Verde|DC Comics|co|Frodo|El Señor de los Anillos|pe
+3|Crecen al comer algo|Mario|Super Mario Bros.|vj|Alicia|Alicia en el País de las Maravillas|pe
+3|Su nombre es una sola letra|L|Death Note|an|M|James Bond|pe
+3|Son abogados|Phoenix Wright|Ace Attorney|vj|She-Hulk|Marvel|co
+3|Son profesores|Koro-sensei|Assassination Classroom|an|Señorita Frizzle|El autobús mágico|ca
+3|Murieron y volvieron|Goku|Dragon Ball|an|Gandalf|El Señor de los Anillos|pe
+3|Viajan en el tiempo|Trunks del futuro|Dragon Ball Z|an|Marty McFly|Volver al Futuro|pe
+3|Pelean con un martillo|Thor|Marvel|co|Amy Rose|Sonic the Hedgehog|vj
+3|Usan parche en el ojo|Nick Fury|Marvel|co|Big Boss|Metal Gear|vj
+3|Sirven a un señor|Alfred|DC Comics|co|Lumière|La Bella y la Bestia|pe
+3|Viven bajo tierra|Gollum|El Señor de los Anillos|pe|Diglett|Pokémon|vj
+3|Fueron mascota de un Mundial|Naranjito|Mundial España 82|ma|Zakumi|Mundial Sudáfrica 2010|ma
+3|Una manzana es clave en su historia|Ryuk|Death Note|an|Blancanieves|Blancanieves|pe
+3|Su nombre incluye un número|Androide 18|Dragon Ball Z|an|Agente 47|Hitman|vj
+3|Son cocineros|Remy|Ratatouille|pe|Sanji|One Piece|an
+3|Son de color rosa|Majin Buu|Dragon Ball Z|an|La Pantera Rosa|La Pantera Rosa|ca
+3|Su peinado desafía la gravedad|Cloud Strife|Final Fantasy VII|vj|Johnny Bravo|Johnny Bravo|ca
+3|Los crearon para reemplazar a un hijo|Pinocho|Pinocho|pe|Astro Boy|Astro Boy|an
+3|Tienen un rival eterno|Wile E. Coyote|Looney Tunes|ca|Vegeta|Dragon Ball|an
+3|Usan bastón|Rafiki|El Rey León|pe|Maestro Roshi|Dragon Ball|an
+3|Su nombre viene de una fruta o comida|Krilin|Dragon Ball|an|Peach|Super Mario Bros.|vj
+3|Son jardineros o cuidan plantas|Hiedra Venenosa|DC Comics|co|Totoro|Mi vecino Totoro|an
+3|Tienen una mascota que habla|Sabrina|Sabrina, la bruja adolescente|se|Mulán|Mulán|pe
+3|Son famosos por un grito|Tarzán|Tarzán|pe|Goku|Dragon Ball|an
+3|Sus ojos brillan en la oscuridad|Terminator|Terminator|pe|Jawa|Star Wars|pe
+3|Son tan antiguos como el mundo|Unicron|Transformers|pe|Arceus|Pokémon|vj
+3|Fueron humanos convertidos en máquina|RoboCop|RoboCop|pe|Cyborg|DC Comics|co
+3|Tienen un amigo imaginario|Calvin|Calvin y Hobbes|co|Bing Bong|Intensamente|pe
+3|Llevan una bufanda icónica|Doctor Who (4.º)|Doctor Who|se|Mikasa Ackerman|Attack on Titan|an
+3|Su color es el naranja|Naranjito|Mundial España 82|ma|Garfield|Garfield|ca
+3|Pierden su forma humana con la luna|Remus Lupin|Harry Potter|pe|Gohan (Ozaru)|Dragon Ball|an
+3|Representan una galleta o un dulce|Hombre de jengibre|Shrek|pe|Comegalletas|Plaza Sésamo|se
+1|Tienen orejas puntiagudas|Pikachu|Pokémon|vj|Legolas|El Señor de los Anillos|pe
+1|Son de color naranja|Nemo|Buscando a Nemo|pe|Charmander|Pokémon|vj
+1|Son conejos|Bugs Bunny|Looney Tunes|ca|Quicky|Nesquik|ma
+1|Usan gorra|Ash Ketchum|Pokémon|an|Dipper Pines|Gravity Falls|ca
+1|Son tiburones|Bruce|Buscando a Nemo|pe|Jaws|Tiburón|pe
+1|Son vacas o toros|Ferdinand|Olé, el viaje de Ferdinand|pe|La vaca que ríe|La vaca que ríe|ma
+1|Son caballos|Spirit|Spirit: el corcel indomable|pe|Tiro al Blanco|Toy Story|pe
+1|Son pingüinos|Skipper|Madagascar|pe|Pingu|Pingu|ca
+1|Son simios gigantes|Donkey Kong|Donkey Kong|vj|King Kong|King Kong|pe
+1|Son cerdos|Peppa Pig|Peppa Pig|ca|Porky|Looney Tunes|ca
+1|Son leones|Alex|Madagascar|pe|León Cobarde|El Mago de Oz|pe
+1|Usan armadura|Iron Man|Marvel|co|Samus Aran|Metroid|vj
+1|Son compañeros de un superhéroe|Robin|DC Comics|co|Tails|Sonic the Hedgehog|vj
+1|Son brujas|Hermione Granger|Harry Potter|pe|Kiki|Kiki: entregas a domicilio|an
+1|Tienen poderes de hielo|Elsa|Frozen|pe|Sub-Zero|Mortal Kombat|vj
+1|Son dinosaurios|Rex|Toy Story|pe|Yoshi|Super Mario Bros.|vj
+1|Son muñecos de nieve|Olaf|Frozen|pe|Frosty|Frosty el muñeco de nieve|ca
+1|Son pájaros|Piolín|Looney Tunes|ca|Red|Angry Birds|vj
+1|Son peces|Dory|Buscando a Dory|pe|Magikarp|Pokémon|vj
+1|Son de color blanco|Baymax|Grandes héroes|pe|Snoopy|Peanuts|ca
+1|Son niños|Bart Simpson|Los Simpson|ca|Charlie Brown|Peanuts|ca
+1|Son astronautas|Buzz Lightyear|Toy Story|pe|Olimar|Pikmin|vj
+1|Son villanos de Disney|Úrsula|La Sirenita|pe|Jafar|Aladdín|pe
+1|Son zorros|Robin Hood|Robin Hood (Disney)|pe|Nick Wilde|Zootopia|pe
+1|Son arañas|Charlotte|La telaraña de Charlotte|pe|Aragog|Harry Potter|pe
+1|Venden papas o snacks|Chester Cheetah|Cheetos|ma|Julius Pringles|Pringles|ma
+2|Son la cara de un producto de limpieza|Mr. Músculo|Mr. Músculo|ma|Mr. Clean|Mr. Clean|ma
+2|Usan sombrero de copa|Sombrerero Loco|Alicia en el País de las Maravillas|pe|Sr. Monopoly|Monopoly|ma
+2|Viven en un árbol|Winnie Pooh|Winnie Pooh|ca|Elfos Keebler|Keebler|ma
+2|Viven su aventura con un hermano|Mario|Super Mario Bros.|vj|Edward Elric|Fullmetal Alchemist|an
+2|Pelean con escudo|Capitán América|Marvel|co|Link|The Legend of Zelda|vj
+2|Usan arco y flecha|Katniss Everdeen|Los juegos del hambre|pe|Ojo de Halcón|Marvel|co
+2|Perdieron a su mamá al inicio de su historia|Bambi|Bambi|pe|Eren Yeager|Attack on Titan|an
+2|Conceden deseos|Genio|Aladdín|pe|Shenlong|Dragon Ball|an
+2|Pilotean su propia nave|Han Solo|Star Wars|pe|Fox McCloud|Star Fox|vj
+2|Son reinas malvadas|Reina Malvada|Blancanieves|pe|Reina de Corazones|Alicia en el País de las Maravillas|pe
+2|Son caballeros|Meta Knight|Kirby|vj|Seiya|Los Caballeros del Zodiaco|an
+2|Usan látigo|Indiana Jones|Indiana Jones|pe|Simon Belmont|Castlevania|vj
+2|Son vampiros|Drácula|Drácula|pe|Conde Pátula|Conde Pátula|ca
+2|Son médicos|Dr. Mario|Dr. Mario|vj|Meredith Grey|Grey's Anatomy|se
+2|Son papás de familia|Peter Griffin|Padre de Familia|ca|Pedro Picapiedra|Los Picapiedra|ca
+2|Son policías|Jefe Gorgory|Los Simpson|ca|Judy Hopps|Zootopia|pe
+2|Siempre están de mal humor|Furia|Intensamente|pe|Calamardo|Bob Esponja|ca
+2|Siempre están tristes|Tristeza|Intensamente|pe|Igor|Winnie Pooh|ca
+2|Son monstruos marinos|Gyarados|Pokémon|vj|Kraken|Piratas del Caribe|pe
+2|Están hechos de madera|Pinocho|Pinocho|pe|Groot|Guardianes de la Galaxia|pe
+2|Tienen un perro como compañero|Shaggy|Scooby-Doo|ca|Dorothy|El Mago de Oz|pe
+2|Tienen un gemelo|Mabel Pines|Gravity Falls|ca|Fred Weasley|Harry Potter|pe
+2|Son ladrones|Aladdín|Aladdín|pe|Lupin III|Lupin III|an
+2|Son espías|James Bond|James Bond|pe|Perry el ornitorrinco|Phineas y Ferb|ca
+2|Se transforman al decir unas palabras|Shazam|DC Comics|co|He-Man|He-Man|ca
+2|Son dragones|Mushu|Mulán|pe|Spyro|Spyro|vj
+2|Son genios|Dexter|El laboratorio de Dexter|ca|Light Yagami|Death Note|an
+2|Controlan el agua|Katara|Avatar: la leyenda de Aang|ca|Aquaman|DC Comics|co
+3|Tienen un número raro de ojos|Tien Shinhan|Dragon Ball|an|Mike Wazowski|Monsters Inc.|pe
+3|Llevan una calavera|Punisher|Marvel|co|Ghost|Call of Duty|vj
+3|Tienen una debilidad famosa|Superman|DC Comics|co|Drácula|Drácula|pe
+3|Beben algo para transformarse|Astérix|Astérix|co|Dr. Jekyll|El extraño caso del Dr. Jekyll y Mr. Hyde|pe
+3|Su nombre es un color en inglés|Blue|Las pistas de Blue|ca|Red|Pokémon Rojo|vj
+3|Llevan a su compañero en el hombro|Ash Ketchum|Pokémon|an|Barbossa|Piratas del Caribe|pe
+3|Su nombre es un mes o una estación|Abril O'Neil|Las Tortugas Ninja|ca|Summer Smith|Rick y Morty|ca
+3|Su sombrero es un arma|Kung Lao|Mortal Kombat|vj|Oddjob|James Bond|pe
+3|Nunca crecen|Peter Pan|Peter Pan|pe|Bart Simpson|Los Simpson|ca
+3|Mueren y siempre vuelven|Deadpool|Marvel|co|Kenny McCormick|South Park|ca
+3|Su hermano o pariente cercano es su enemigo|Mufasa|El Rey León|pe|Thor|Marvel|co
+3|Usan la ropa interior por fuera|Capitán Calzoncillos|Las aventuras del Capitán Calzoncillos|pe|Superman|DC Comics|co
+3|Trabajan en un restaurante|Bob Esponja|Bob Esponja|ca|Tiana|La princesa y el sapo|pe
+3|Son mitad humanos|Spock|Star Trek|se|Gohan|Dragon Ball|an
+3|Los entrenó un maestro muy anciano|Luke Skywalker|Star Wars|pe|Goku|Dragon Ball|an
+3|Su auto es famoso|Pedro Picapiedra|Los Picapiedra|ca|Mr. Bean|Mr. Bean|se
+3|No se les ve la boca|Hello Kitty|Sanrio|ma|Shy Guy|Super Mario Bros.|vj
+3|Su apellido es un color|Walter White|Breaking Bad|se|Paddington Brown|Paddington|pe
+3|Solo dicen su propio nombre|Groot|Guardianes de la Galaxia|pe|Pikachu|Pokémon|vj
+3|Viven dentro de un objeto|Genio|Aladdín|pe|Óscar el Gruñón|Plaza Sésamo|se
+3|Pelean con cartas|Gambito|X-Men|co|Twisted Fate|League of Legends|vj
+3|Rompen la cuarta pared|Deadpool|Marvel|co|Bugs Bunny|Looney Tunes|ca
+3|Vivieron en una isla desierta|Chuck Noland|Náufrago|pe|Robinson Crusoe|Robinson Crusoe|pe
+3|Su voz sale distorsionada por una máscara|Darth Vader|Star Wars|pe|Bane|Batman|co
+3|Duermen en el bosque por un hechizo|Aurora|La Bella Durmiente|pe|Blancanieves|Blancanieves|pe
+3|Llevan una gema de poder|Thanos|Marvel|co|Steven Universe|Steven Universe|ca
