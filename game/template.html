@@ -207,7 +207,7 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 .rules h3{font-size:16px;margin:20px 0 8px;color:var(--accent)}
 .rules ul,.rules ol{margin:0;padding-left:20px}
 .rules li{margin:5px 0}
-.pts{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 10px;align-items:center;margin-top:6px}
+.pts{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px 10px;align-items:center;margin-top:6px}
 .pts b{background:var(--accent-soft);color:var(--accent);border-radius:10px;text-align:center;padding:4px 0;font-size:15px}
 </style>
 <section id="viewRules" class="view hide">
@@ -227,7 +227,7 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 <h3>Juego solo</h3>
 <ul><li>Se muestra la pista y el personaje queda oculto.</li><li>Hay tres intentos y cuatro pistas extra. Cada pista o intento fallido resta medio punto a los 3 iniciales.</li></ul>
 <h3>Puntos en partidas de dos</h3>
-<div class="pts"><b>1</b><span>Adivinar primero</span><b>½</b><span>Acertar en el último intento</span><b>1</b><span>Acertar después de una rendición</span></div>
+<div class="pts"><b>1</b><span>Adivinar primero</span><b>0,5</b><span>Acertar en el último intento</span><b>1</b><span>Acertar después de una rendición</span></div>
 <button class="btn primary" id="closeRules">Entendido</button>
 </div>
 </section>
@@ -271,7 +271,7 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 .ghost{color:var(--muted);font-weight:500;width:100%;margin-top:6px}
 </style>
 <section id="viewGame" class="view hide">
-<div class="top"><span class="round" id="roundLabel"></span><div class="score"><span>Tú <b id="myScore">0</b></span><span>Rival <b id="rivalScore">0</b></span></div></div>
+<div class="top"><span class="round" id="roundLabel"></span><div class="score"><span>Tu puntaje <b id="myScore">0</b></span><span>Puntaje rival <b id="rivalScore">0</b></span></div></div>
 <div class="hint"><small>Pista en común</small><p id="hint"></p></div>
 <div class="card" id="card">
 <p class="owner">Personaje del rival</p>
@@ -279,7 +279,7 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 <h2 id="charName"></h2>
 <p class="origin" id="charOrigin"></p>
 <span class="tag" id="tag"></span>
-<div><a class="search" id="searchLink" target="_blank" rel="noopener"><svg class="i"><use href="#i-search"/></svg>Buscar imágenes</a></div>
+<div><a class="search" id="searchLink" target="_blank" rel="noopener"><svg class="i"><use href="#i-search"/></svg>Buscar imágenes del personaje</a></div>
 </div>
 <div class="turn" id="turn"><h3 id="turnTitle"></h3><p id="turnText"></p>
 <div class="clock hide" id="clock"><span class="t" id="clockText"></span><div class="meter"><i id="clockBar"></i></div></div>
@@ -303,7 +303,7 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 .worth{color:var(--muted);font-size:14px;margin-top:8px;text-align:center}
 </style>
 <section id="viewSolo" class="view hide">
-<div class="top"><span class="round" id="soloRound"></span><div class="score"><span>Puntos <b id="soloScore">0</b></span></div></div>
+<div class="top"><span class="round" id="soloRound"></span><div class="score"><span>Puntaje <b id="soloScore">0</b></span></div></div>
 <div class="hint"><small>Pista</small><p id="soloHint"></p></div>
 <div class="card" id="soloCard">
 <p class="owner">Personaje oculto</p>
@@ -332,8 +332,8 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 .mini h2{font-size:20px}
 .mini .origin{font-size:15px;margin:0}
 .mini .tag{margin-top:6px}
-.mini .search{margin:0;min-height:40px;width:40px;padding:0;flex:none}
-.mini .search span{display:none}
+.mini{flex-wrap:wrap}
+.mini .search{margin:2px 0 0;width:100%}
 .mini>div{flex:1}
 .presence{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
 .presence::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
@@ -373,9 +373,9 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 </section>
 
 <section id="viewOnline" class="view hide">
-<div class="top"><span class="round" id="onRound"></span><div class="score"><span>Tú <b id="onMe">0</b></span><span>Rival <b id="onRival">0</b></span></div></div>
+<div class="top"><span class="round" id="onRound"></span><div class="score"><span>Tu puntaje <b id="onMe">0</b></span><span>Puntaje rival <b id="onRival">0</b></span></div></div>
 <div class="hint"><small>Pista en común</small><p id="onHint"></p></div>
-<div class="card mini" id="onCard"><div class="avatar" id="onAvatar"></div><div><p class="owner">Personaje del rival</p><h2 id="onName"></h2><p class="origin" id="onOrigin"></p><span class="presence" id="onPresence">Rival conectado</span></div><a class="search" id="onSearch" target="_blank" rel="noopener" aria-label="Buscar imágenes"><svg class="i"><use href="#i-search"/></svg><span>Buscar imágenes</span></a></div>
+<div class="card mini" id="onCard"><div class="avatar" id="onAvatar"></div><div><p class="owner">Personaje del rival</p><h2 id="onName"></h2><p class="origin" id="onOrigin"></p><span class="presence" id="onPresence">Rival conectado</span></div><a class="search" id="onSearch" target="_blank" rel="noopener" aria-label="Buscar imágenes del personaje en la web"><svg class="i"><use href="#i-search"/></svg><span>Buscar imágenes del personaje</span></a></div>
 <div class="turn" id="onTurn"><h3 id="onTurnTitle"></h3><p id="onTurnText"></p>
 <div class="clock hide" id="onClock"><span class="t" id="onClockText"></span><div class="meter"><i id="onClockBar"></i></div></div></div>
 <div class="chat" id="chat"></div>
@@ -467,7 +467,7 @@ const categoryKeys=CATEGORIES.map(c=>c[0]);
 const $=id=>document.getElementById(id);
 const categoryName=key=>CATEGORIES.find(c=>c[0]===key)[1];
 const categoryColor=key=>`var(--cat-${key})`;
-const formatPoints=n=>{const whole=Math.floor(n),half=n-whole>=.5;return half?(whole?whole+'½':'½'):String(whole)};
+const formatPoints=n=>{const whole=Math.floor(n);return n-whole>=.5?`${whole},5`:String(whole)};
 const toggle=(list,item)=>list.includes(item)?list.filter(x=>x!==item):[...list,item];
 const imageSearch=(name,origin)=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(`${name.replace(/\s*\(.*?\)/g,'')} ${origin}`);
 const icon=name=>`<svg class="i"><use href="#i-${name}"/></svg>`;
@@ -713,7 +713,7 @@ function renderDuel(){
   $('reveal').classList.toggle('hide',!done);$('next').classList.toggle('hide',!done);$('skip').classList.toggle('hide',done);
   if(done){
     $('reveal').innerHTML='<p></p><div>Personaje propio: <strong></strong></div>';
-    $('reveal').querySelector('p').textContent=`Ronda: tú +${formatPoints(r.myPoints)}, rival +${formatPoints(r.rivalPoints)}`;
+    $('reveal').querySelector('p').textContent=`Puntaje de la ronda: tú +${formatPoints(r.myPoints)}, rival +${formatPoints(r.rivalPoints)}`;
     $('reveal').querySelector('strong').textContent=`${own[0]} (${own[1]})`;
   }
 }
@@ -776,9 +776,9 @@ function renderSolo(){
   $('worth').textContent=`Un acierto ahora vale ${formatPoints(soloWorth(r))} puntos`;
   $('soloReveal').classList.toggle('hide',!r.done);$('soloNext').classList.toggle('hide',!r.done);
   if(r.done){
-    $('soloReveal').innerHTML=`<p></p><div>Era <strong></strong></div><a class="search" target="_blank" rel="noopener">${icon('search')}Buscar imágenes</a>`;
+    $('soloReveal').innerHTML=`<p></p><div>Era <strong></strong></div><a class="search" target="_blank" rel="noopener">${icon('search')}Buscar imágenes del personaje</a>`;
     $('soloReveal').querySelector('a').href=imageSearch(t.name,t.origin);
-    $('soloReveal').querySelector('p').textContent=r.won?`Acierto, +${formatPoints(r.points)}`:'Sin puntos en esta ronda';
+    $('soloReveal').querySelector('p').textContent=r.won?`Acierto, +${formatPoints(r.points)} de puntaje`:'Sin puntos en esta ronda';
     $('soloReveal').querySelector('strong').textContent=`${t.name} (${t.origin})`;
   }
 }
@@ -1014,7 +1014,7 @@ function renderOnline(){
   const s=room.state;
   if(!s.started)return renderRoom();
   if(s.index>=game.order.length){
-    $('endText').textContent=`Tú ${formatPoints(s['s'+game.player])}, rival ${formatPoints(s['s'+other(game.player)])}. ${s['s'+game.player]>s['s'+other(game.player)]?'Victoria.':s['s'+game.player]<s['s'+other(game.player)]?'Gana el rival.':'Empate.'}`;
+    $('endText').textContent=`Puntaje final: tú ${formatPoints(s['s'+game.player])}, rival ${formatPoints(s['s'+other(game.player)])}. ${s['s'+game.player]>s['s'+other(game.player)]?'Victoria.':s['s'+game.player]<s['s'+other(game.player)]?'Gana el rival.':'Empate.'}`;
     if(view!=='viewEnd')show('viewEnd');return;
   }
   const row=ROUNDS[game.order[s.index]],me=game.player,rivalNo=other(me);
@@ -1036,7 +1036,7 @@ function renderOnline(){
   $('onTurn').classList.toggle('mine',mine&&!done);
   $('onClock').classList.toggle('hide',!(timed&&s.deadline&&!done));
   let title,text;
-  if(done){title='Ronda terminada';text=`Tú +${formatPoints(s['r'+me])}, rival +${formatPoints(s['r'+rivalNo])}.`}
+  if(done){title='Ronda terminada';text=`Puntaje de la ronda: tú +${formatPoints(s['r'+me])}, rival +${formatPoints(s['r'+rivalNo])}.`}
   else if(s.phase==='last'){
     const reason=s.quitter?(s.quitter===me?'Rendición propia':'El rival se rindió'):(s.first===me?'Acierto propio, +1':'El rival acertó primero, +1');
     title=mine?'Último intento propio':'Último intento del rival';
@@ -1058,7 +1058,7 @@ function renderComposer(s){
   const line=(id,ph,list)=>`<form class="line" data-form="${id}"><input type="text" ${list?'list="names"':''} maxlength="120" autocomplete="off" placeholder="${ph}" aria-label="${ph}"><button type="submit" aria-label="Enviar">${icon('send')}</button></form>`;
   if(s.phase==='done'){
     const own=ownCharacter();
-    box.innerHTML=`<div class="reveal"><div>Personaje propio: <strong></strong></div><a class="search" target="_blank" rel="noopener">${icon('search')}Buscar imágenes</a></div><button class="btn primary" data-on="next">Siguiente ronda${icon('next')}</button>`;
+    box.innerHTML=`<div class="reveal"><div>Personaje propio: <strong></strong></div><a class="search" target="_blank" rel="noopener">${icon('search')}Buscar imágenes del personaje</a></div><button class="btn primary" data-on="next">Siguiente ronda${icon('next')}</button>`;
     box.querySelector('strong').textContent=`${own[0]} (${own[1]})`;
     box.querySelector('a').href=imageSearch(own[0],own[1]);
     return;
@@ -1114,7 +1114,7 @@ function render(){
   if(game.stage==='ready')return game.player===1?showHostReady():showJoinReady();
   if(game.index>=game.order.length){
     stopClock();
-    $('endText').textContent=game.kind==='solo'?`${formatPoints(game.me)} puntos en ${game.order.length} rondas.`:`Tú ${formatPoints(game.me)}, rival ${formatPoints(game.rival)}. ${game.me>game.rival?'Victoria.':game.me<game.rival?'Gana el rival.':'Empate.'}`;
+    $('endText').textContent=game.kind==='solo'?`Puntaje final: ${formatPoints(game.me)} en ${game.order.length} rondas.`:`Puntaje final: tú ${formatPoints(game.me)}, rival ${formatPoints(game.rival)}. ${game.me>game.rival?'Victoria.':game.me<game.rival?'Gana el rival.':'Empate.'}`;
     return show('viewEnd');
   }
   if(!game.round)newRound();
