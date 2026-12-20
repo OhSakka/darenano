@@ -26,6 +26,14 @@ jobs:
         with:
           gradle-version: "8.7"
 
+      - name: Write firebase config
+        env:
+          FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
+        run: |
+          if [ -n "$FIREBASE_CONFIG" ]; then
+            printf '%s' "$FIREBASE_CONFIG" > game/firebase-config.json
+          fi
+
       - name: Build game page
         run: python3 game/build.py
 
