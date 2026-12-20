@@ -1,0 +1,52 @@
+{
+  "rules": {
+    "expiry": {
+      ".read": "auth != null",
+      ".indexOn": [".value"],
+      "$code": {
+        ".write": "auth != null && ((!data.exists() && newData.isNumber() && root.child('rooms/' + $code + '/p1').val() === auth.uid) || (!newData.exists() && (data.val() < now - 86400000 || !root.child('rooms/' + $code).exists() || root.child('rooms/' + $code + '/p1').val() === auth.uid)))"
+      }
+    },
+    "rooms": {
+      "$code": {
+        ".read": "auth != null && (data.child('p1').val() === auth.uid || data.child('p2').val() === auth.uid || !data.child('p2').exists())",
+        ".write": "auth != null && ((!data.exists() && newData.child('p1').val() === auth.uid && !newData.child('p2').exists()) || (!newData.exists() && (data.child('p1').val() === auth.uid || data.child('createdAt').val() < now - 86400000)))",
+        ".validate": "$code.matches(/^[A-Z2-9]{7}$/)",
+        "p1": {
+          ".validate": "newData.isString()"
+        },
+        "p2": {
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid && data.parent().child('p1').val() !== auth.uid",
+          ".validate": "newData.isString()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "state": {
+          ".write": "auth != null && newData.exists() && (data.parent().child('p1').val() === auth.uid || data.parent().child('p2').val() === auth.uid)"
+        },
+        "online": {
+          "$slot": {
+            ".write": "auth != null && (($slot === 'p1' && data.parent().parent().child('p1').val() === auth.uid) || ($slot === 'p2' && data.parent().parent().child('p2').val() === auth.uid))",
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "chat": {
+          "$round": {
+            "$message": {
+              ".write": "auth != null && !data.exists() && (root.child('rooms/' + $code + '/p1').val() === auth.uid || root.child('rooms/' + $code + '/p2').val() === auth.uid)",
+              ".validate": "newData.hasChildren(['from', 't', 'text', 'at']) && newData.child('text').isString() && newData.child('text').val().length <= 120 && newData.child('t').val().matches(/^[qags]$/)"
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "$other": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}
