@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Darenano</string>
+    <string name="channel_opponent">Jugadas del rival</string>
+    <string name="channel_opponent_description">Preguntas, respuestas y jugadas del otro jugador en partidas en línea</string>
 </resources>
