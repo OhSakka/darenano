@@ -1,12 +1,19 @@
 package com.ohsakka.darenano;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
@@ -21,14 +28,20 @@ import android.webkit.WebViewClient;
 public class MainActivity extends Activity {
 
     private static final String GAME_URL = "file:///android_asset/index.html";
+    private static final String CHANNEL_ID = "opponent";
+    private static final int NOTIFICATION_ID = 1;
+    private static final int PERMISSION_REQUEST = 1;
 
     private WebView webView;
+    private boolean inForeground;
+    private boolean permissionAsked;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        createNotificationChannel();
 
         webView = new WebView(this);
         WebSettings settings = webView.getSettings();
@@ -45,6 +58,22 @@ public class MainActivity extends Activity {
         } else {
             webView.loadUrl(GAME_URL);
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        inForeground = true;
+        NotificationManager manager = getSystemService(NotificationManager.class);
+        if (manager != null) {
+            manager.cancel(NOTIFICATION_ID);
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        inForeground = false;
     }
 
     @Override
@@ -66,6 +95,49 @@ public class MainActivity extends Activity {
                 super.onBackPressed();
             }
         });
+    }
+
+    private void createNotificationChannel() {
+        NotificationChannel channel = new NotificationChannel(CHANNEL_ID, getString(R.string.channel_opponent), NotificationManager.IMPORTANCE_HIGH);
+        channel.setDescription(getString(R.string.channel_opponent_description));
+        NotificationManager manager = getSystemService(NotificationManager.class);
+        if (manager != null) {
+            manager.createNotificationChannel(channel);
+        }
+    }
+
+    private void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT < 33 || permissionAsked) {
+            return;
+        }
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            permissionAsked = true;
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, PERMISSION_REQUEST);
+        }
+    }
+
+    private void showNotification(String title, String text) {
+        if (inForeground) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        Intent open = new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        PendingIntent pending = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        Notification notification = new Notification.Builder(this, CHANNEL_ID)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
+                .setCategory(Notification.CATEGORY_MESSAGE)
+                .setAutoCancel(true)
+                .setContentIntent(pending)
+                .build();
+        NotificationManager manager = getSystemService(NotificationManager.class);
+        if (manager != null) {
+            manager.notify(NOTIFICATION_ID, notification);
+        }
     }
 
     private boolean isNightMode() {
@@ -103,6 +175,16 @@ public class MainActivity extends Activity {
             if (vibrator != null) {
                 vibrator.vibrate(VibrationEffect.createOneShot(millis, VibrationEffect.DEFAULT_AMPLITUDE));
             }
+        }
+
+        @JavascriptInterface
+        public void notify(String title, String text) {
+            runOnUiThread(() -> showNotification(title, text));
+        }
+
+        @JavascriptInterface
+        public void requestNotifications() {
+            runOnUiThread(MainActivity.this::requestNotificationPermission);
         }
 
         @JavascriptInterface
