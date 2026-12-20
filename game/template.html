@@ -53,6 +53,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></symbol>
 <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0"/><path d="M12 19.5v.1"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
 <symbol id="i-logo" viewBox="0 0 48 48"><rect x="6" y="9" width="24" height="30" rx="6" fill="currentColor" opacity=".35" stroke="none"/><rect x="16" y="6" width="26" height="34" rx="7" fill="currentColor" stroke="none"/><path d="M25.5 18a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.3-1.5 2.4v.8" fill="none" stroke="var(--logo-ink,#fff)" stroke-width="2.6" stroke-linecap="round"/><path d="M29 29.2v.1" stroke="var(--logo-ink,#fff)" stroke-width="3" stroke-linecap="round"/></symbol>
 </svg>
@@ -434,6 +435,7 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 <div class="group">
 <button class="switch" role="switch" id="menuSpoilers" aria-checked="true"><svg class="i"><use href="#i-eye"/></svg><span>Sin spoilers<small id="spoilerNote"></small></span><i class="knob"></i></button>
 <button class="switch" role="switch" id="menuAlert" aria-checked="true"><svg class="i"><use href="#i-sound"/></svg><span>Aviso de fin de tiempo<small>Sonido y vibración</small></span><i class="knob"></i></button>
+<button class="switch" role="switch" id="menuNotify" aria-checked="true"><svg class="i"><use href="#i-bell"/></svg><span>Avisos del rival<small>Preguntas, respuestas y jugadas en partidas en línea</small></span><i class="knob"></i></button>
 <button class="item" id="menuRules"><svg class="i"><use href="#i-help"/></svg><span>Cómo se juega</span></button>
 </div>
 </div>
@@ -476,7 +478,7 @@ const store={
   drop(key){try{localStorage.removeItem('darenano-'+key)}catch(e){}}
 };
 const settings=Object.assign({link:'online',mode:0,time:2,count:1,cats:[...categoryKeys],levels:[1,2,3],surprise:false},store.get('settings',{}));
-const prefs=Object.assign({theme:'system',noSpoilers:true,alert:true},store.get('prefs',{}));
+const prefs=Object.assign({theme:'system',noSpoilers:true,alert:true,notify:true},store.get('prefs',{}));
 let game=store.get('game',null),ticker=null,view='viewHome',previousView='viewHome',setupKind='create',historyOpen=false,shownRound=-1;
 const saveGame=()=>game?store.set('game',game):store.drop('game');
 const saveSettings=()=>{store.set('settings',settings);store.set('prefs',prefs)};
@@ -796,6 +798,18 @@ $('giveUp').addEventListener('click',()=>{game.round.done=true;$('guessError').t
 $('soloNext').addEventListener('click',()=>advance(false));
 
 
+let chatSince=0,advancedByMe=false;
+function requestNotifications(){try{if(window.Android&&Android.requestNotifications)Android.requestNotifications()}catch(e){}}
+function notify(title,text){
+  if(!prefs.notify)return;
+  toast(text?`${title}: ${text}`:title);
+  try{if(window.Android&&Android.notify)Android.notify(title,text||'')}catch(e){}
+  try{if(prefs.alert&&window.Android&&Android.vibrate)Android.vibrate(40)}catch(e){}
+}
+function notifyMessage(m){
+  const titles={q:'Pregunta del rival',a:'Respuesta del rival',g:m.ok?'El rival adivinó':'El rival falló',s:'Partida'};
+  notify(titles[m.t]||'Partida',m.t==='g'?`Intento: ${m.text}`:m.text);
+}
 let fb=null,room=null,roomListeners=[],chatRef=null,onlineTicker=null,composerMode='ask',lastState=null,timeoutSent=0;
 const serverNow=()=>Date.now()+(fb?fb.offset:0);
 const other=p=>p===1?2:1;
@@ -895,16 +909,27 @@ function detachRoom(){roomListeners.forEach(([ref,ev,fn])=>ref.off(ev,fn));roomL
 function listen(ref,ev,fn){ref.on(ev,fn);roomListeners.push([ref,ev,fn])}
 function attachRoom(){
   detachRoom();
-  room={state:null,p2:false,online:{1:false,2:false}};lastState=null;
+  room={state:null,p2:false,p2Seen:false,online:{1:false,2:false}};lastState=null;
+  requestNotifications();
   const ref=roomRef(game.code);
   const mine=ref.child('online/p'+game.player);
   listen(fb.db.ref('.info/connected'),'value',snap=>{if(snap.val()){mine.onDisconnect().set(false);mine.set(true)}});
-  listen(ref.child('p2'),'value',snap=>{room.p2=!!snap.val();renderOnline()});
+  listen(ref.child('p2'),'value',snap=>{
+    const joined=!!snap.val(),before=room.p2;
+    room.p2=joined;
+    if(room.p2Seen&&!before&&joined&&game.player===1)notify('Jugador 2 conectado','La sala está lista');
+    room.p2Seen=true;renderOnline();
+  });
   listen(ref.child('online'),'value',snap=>{const v=snap.val()||{};room.online={1:!!v.p1,2:!!v.p2};renderOnline()});
   listen(ref.child('state'),'value',snap=>{
     const s=snap.val();
     if(!s){if(game&&game.kind==='online'){room.closed=true;toast('La sala se cerró');leave()}return}
-    const changedRound=!room.state||room.state.index!==s.index;
+    const prev=room.state,changedRound=!prev||prev.index!==s.index;
+    if(prev){
+      if(!prev.started&&s.started&&game.player===2)notify('La partida comenzó');
+      if(changedRound&&!advancedByMe)notify(s.index>=game.order.length?'Fin de la partida':'Nueva ronda',s.index>=game.order.length?'':`Ronda ${s.index+1}`);
+    }
+    if(changedRound)advancedByMe=false;
     room.state=s;
     if(changedRound)watchChat(s.index);
     renderOnline();
@@ -916,7 +941,8 @@ function watchChat(index){
   if(chatRef)chatRef.off();
   $('chat').innerHTML='<p class="empty">Las preguntas y respuestas aparecen aquí.</p>';
   chatRef=roomRef(game.code).child('chat/'+index);
-  chatRef.limitToLast(200).on('child_added',snap=>appendMessage(snap.val()));
+  chatSince=serverNow()-1500;
+  chatRef.limitToLast(200).on('child_added',snap=>{const m=snap.val();appendMessage(m);if(m&&m.at>=chatSince&&m.from&&m.from!==game.player)notifyMessage(m)});
 }
 function appendMessage(m){
   if(!m)return;
@@ -930,7 +956,7 @@ function appendMessage(m){
   box.append(el);box.scrollTop=box.scrollHeight;
 }
 function pushMessage(t,text,extra){return roomRef(game.code).child('chat/'+room.state.index).push({from:game.player,t,text:String(text).slice(0,120),at:serverNow(),...extra})}
-function systemMessage(text){return roomRef(game.code).child('chat/'+room.state.index).push({from:0,t:'s',text,at:serverNow()})}
+function systemMessage(text){return roomRef(game.code).child('chat/'+room.state.index).push({from:game.player,t:'s',text,at:serverNow()})}
 async function sendEvent(e){
   e={...e,by:game.player,now:serverNow()};
   const ctx=ctxOf();
@@ -951,6 +977,7 @@ async function act(type,text){
   else if(type==='pass')jobs.push(systemMessage(`Jugador ${game.player} pasa el turno`));
   else if(type==='quit')jobs.push(systemMessage(`Jugador ${game.player} se rinde`));
   if(type==='guess')composerMode='ask';
+  if(type==='next')advancedByMe=true;
   try{await Promise.all(jobs)}catch(e){toast('No se pudo enviar. Revisar conexión.')}
 }
 function onlineTick(){
@@ -1113,6 +1140,7 @@ function renderMenu(){
   }).join('');
   $('menuSpoilers').setAttribute('aria-checked',prefs.noSpoilers);
   $('menuAlert').setAttribute('aria-checked',prefs.alert);
+  $('menuNotify').setAttribute('aria-checked',prefs.notify);
   const inGame=!!game&&(game.stage==='playing'||game.kind==='online');
   $('gameGroup').classList.toggle('hide',!inGame);
   $('spoilerNote').textContent=inGame?`Aplica a nuevas partidas. Partida actual: ${game.cfg.noSpoilers?'sin spoilers':'con spoilers'}.`:SPOILER_NOTE;
@@ -1139,6 +1167,7 @@ $('scrim').addEventListener('click',()=>toggleMenu(false));
 $('themes').addEventListener('click',e=>{const b=e.target.closest('[data-theme-key]');if(!b)return;prefs.theme=b.dataset.themeKey;saveSettings();applyTheme();renderMenu()});
 $('menuSpoilers').addEventListener('click',()=>{prefs.noSpoilers=!prefs.noSpoilers;saveSettings();renderMenu();if(view==='viewSetup')renderSetup()});
 $('menuAlert').addEventListener('click',()=>{prefs.alert=!prefs.alert;saveSettings();renderMenu()});
+$('menuNotify').addEventListener('click',()=>{prefs.notify=!prefs.notify;saveSettings();renderMenu();if(prefs.notify)requestNotifications()});
 $('menuTimes').addEventListener('click',e=>{const b=e.target.closest('[data-menu-time]');if(!b)return;game.turnTime=+b.dataset.menuTime;saveGame();renderMenu()});
 $('historyBtn').addEventListener('click',()=>{historyOpen=!historyOpen;renderMenu()});
 $('resetScore').addEventListener('click',()=>{if(game.kind==='online')return;game.me=0;game.rival=0;if(game.round){game.round.myPoints=0;game.round.rivalPoints=0;game.round.points=0}game.history.forEach(h=>{h.mine=0;h.theirs=0;h.points=0});saveGame();toggleMenu(false);render();toast('Puntaje reiniciado')});
