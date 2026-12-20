@@ -33,18 +33,17 @@ jobs:
         run: gradle assembleRelease --no-daemon
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk "QuienSoy-$VERSION.apk"
+        run: cp app/build/outputs/apk/release/app-release.apk "Darenano-$VERSION.apk"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: QuienSoy-${{ env.VERSION }}
-          path: QuienSoy-${{ env.VERSION }}.apk
+          name: Darenano-${{ env.VERSION }}
+          path: Darenano-${{ env.VERSION }}.apk
 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.IS_MAIN == 'true' && format('v{0}', env.VERSION) || format('preview-{0}', github.run_number) }}
-          name: ${{ env.IS_MAIN == 'true' && format('¿Quién soy? {0}', env.VERSION) || format('Vista previa {0} ({1})', github.run_number, github.ref_name) }}
+          name: ${{ env.IS_MAIN == 'true' && format('Darenano {0}', env.VERSION) || format('Darenano {0} ({1})', env.VERSION, github.ref_name) }}
           prerelease: ${{ env.IS_MAIN != 'true' }}
           target_commitish: ${{ github.sha }}
-          body: Descarga el archivo .apk de abajo e instálalo en tu Android.
-          files: QuienSoy-${{ env.VERSION }}.apk
+          files: Darenano-${{ env.VERSION }}.apk
