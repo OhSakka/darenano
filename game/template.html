@@ -938,20 +938,20 @@ async function sendEvent(e){
   return result.committed&&result.snapshot.val()!==null;
 }
 function ownCharacter(){const row=ROUNDS[game.order[room.state.index]];return game.player===1?[row[2],row[3],row[5]]:[row[5],row[6],row[2]]}
+const MESSAGE_KINDS={ask:'q',answer:'a',guess:'g'};
 async function act(type,text){
   if(!room||!room.state)return;
-  try{
-    if(type==='ask'){if(!text.trim())return;if(await sendEvent({type}))await pushMessage('q',text.trim())}
-    else if(type==='answer'){if(!text.trim())return;if(await sendEvent({type}))await pushMessage('a',text.trim())}
-    else if(type==='guess'){
-      if(!text.trim())return;
-      const own=ownCharacter(),ok=matches(text,own[0],own[2]);
-      if(await sendEvent({type,ok})){await pushMessage('g',text.trim(),{ok});composerMode='ask'}
-    }
-    else if(type==='pass'){if(await sendEvent({type}))await systemMessage(`Jugador ${game.player} pasa el turno`)}
-    else if(type==='quit'){if(await sendEvent({type}))await systemMessage(`Jugador ${game.player} se rinde`)}
-    else await sendEvent({type});
-  }catch(e){toast('No se pudo enviar. Revisar conexión.')}
+  const value=(text||'').trim();
+  if(MESSAGE_KINDS[type]&&!value)return;
+  const event={type,by:game.player,now:serverNow()};
+  if(type==='guess'){const own=ownCharacter();event.ok=matches(value,own[0],own[2])}
+  if(applyEvent(JSON.parse(JSON.stringify(room.state)),event,ctxOf())===undefined)return;
+  const jobs=[sendEvent(event)];
+  if(MESSAGE_KINDS[type])jobs.push(pushMessage(MESSAGE_KINDS[type],value,type==='guess'?{ok:event.ok}:{}));
+  else if(type==='pass')jobs.push(systemMessage(`Jugador ${game.player} pasa el turno`));
+  else if(type==='quit')jobs.push(systemMessage(`Jugador ${game.player} se rinde`));
+  if(type==='guess')composerMode='ask';
+  try{await Promise.all(jobs)}catch(e){toast('No se pudo enviar. Revisar conexión.')}
 }
 function onlineTick(){
   const s=room&&room.state;
