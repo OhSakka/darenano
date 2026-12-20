@@ -1,197 +1,375 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>¿Quién soy? Duelo</title>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Darenano</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#0f4c5c,#082a33);--card:light-dark(#fff,#13232a);--ink:light-dark(#10232a,#eef6f7);--soft:light-dark(#5b6f76,#9fb4ba);--acc:#ff6b4a;--sun:#ffc93c;--ok:#2fbf71;--line:light-dark(#dfe8ea,#24414a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2,h3{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:1.1;margin:0}
-button{font:inherit;font-weight:900;border:0;border-radius:14px;min-height:48px;padding:10px 16px;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+:root{--radius:18px;--ease:cubic-bezier(.2,.7,.2,1);--cat-an:#b0665e;--cat-vj:#5d7ba3;--cat-ca:#b98a52;--cat-pe:#8a7463;--cat-co:#4f877f;--cat-ma:#a06680;--cat-se:#7a8087}
+[data-theme=light]{color-scheme:light;--bg:#f4f5f3;--surface:#fff;--surface2:#eef0ed;--ink:#1e2422;--muted:#6a726e;--line:#e0e3df;--accent:#3f6f69;--on-accent:#fff;--accent-soft:#e2ebe9;--ok:#4f7d5b;--warn:#a8664f;--shadow:0 1px 2px rgba(20,30,28,.06),0 8px 24px rgba(20,30,28,.06)}
+[data-theme=dark]{color-scheme:dark;--bg:#121614;--surface:#1a1f1d;--surface2:#232927;--ink:#e3e6e4;--muted:#98a19d;--line:#2b3230;--accent:#86aaa4;--on-accent:#10201d;--accent-soft:#22302d;--ok:#8db597;--warn:#c98e78;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.25)}
+[data-theme=sand]{color-scheme:light;--bg:#f3efe9;--surface:#fbf9f5;--surface2:#ece6dd;--ink:#2a2622;--muted:#77706a;--line:#e2dbd1;--accent:#8a6b52;--on-accent:#fff;--accent-soft:#efe5da;--ok:#6f7f55;--warn:#a35f4a;--shadow:0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06)}
+[data-theme=slate]{color-scheme:dark;--bg:#14171c;--surface:#1b2027;--surface2:#232933;--ink:#e2e6ec;--muted:#96a0ad;--line:#2b323d;--accent:#93a8c6;--on-accent:#121822;--accent-soft:#252f3d;--ok:#8fb09a;--warn:#c99682;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.25)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh;transition:background .3s,color .3s}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em;font-weight:700}
+button{font:inherit;font-weight:600;border:0;border-radius:14px;min-height:48px;padding:10px 16px;cursor:pointer;color:inherit;background:none;transition:transform .12s var(--ease),background .2s,opacity .2s}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hide{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bump{50%{transform:scale(1.25)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes flip{from{opacity:0;transform:perspective(800px) rotateY(-14deg) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6c2 0 3.7.8 5 1.8M21 12s-3.5 6-9 6c-2 0-3.7-.8-5-1.8"/><path d="M4 20L20 4"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M5 10v4h3l4 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5"/><path d="M12 17.2v.1"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11"/><path d="M4.5 7h.1M4.5 12h.1M4.5 17h.1"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><path d="M15.5 6.2a3.2 3.2 0 0 1 0 5.8M17.5 14a6 6 0 0 1 3.5 5.5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h10l-2 4 2 4H6"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h9"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+<symbol id="i-logo" viewBox="0 0 48 48"><rect x="6" y="9" width="24" height="30" rx="6" fill="currentColor" opacity=".35" stroke="none"/><rect x="16" y="6" width="26" height="34" rx="7" fill="currentColor" stroke="none"/><path d="M25.5 18a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.3-1.5 2.4v.8" fill="none" stroke="var(--logo-ink,#fff)" stroke-width="2.6" stroke-linecap="round"/><path d="M29 29.2v.1" stroke="var(--logo-ink,#fff)" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
+
 <style>
-main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-header h1{font-size:clamp(28px,8vw,40px);color:var(--sun)}
-header small{display:block;font-weight:700;opacity:.8}
-.hbtn{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
-.panel{background:var(--card);color:var(--ink);border-radius:22px;padding:20px;margin-bottom:16px}
-.panel h2{font-size:20px;margin-bottom:12px;color:var(--ink)}
-.lbl{font-weight:900;margin:16px 0 8px;display:block}
+.splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .4s var(--ease)}
+.splash.out{opacity:0;pointer-events:none}
+.splash-in{display:grid;justify-items:center;gap:14px;animation:rise .5s var(--ease)}
+.splash svg{width:72px;height:72px;color:var(--accent);--logo-ink:var(--surface)}
+.splash b{font-size:28px;letter-spacing:-.02em}
+.track{width:120px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.track i{display:block;width:40%;height:100%;background:var(--accent);border-radius:3px;animation:load 1s var(--ease) infinite}
+.loading{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);display:grid;place-items:center;animation:fade .2s}
+.loading div{display:grid;justify-items:center;gap:14px;color:var(--muted);font-weight:600}
+.spinner{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;animation:rise .25s var(--ease)}
+</style>
+<div class="splash" id="splash"><div class="splash-in"><svg><use href="#i-logo"/></svg><b>Darenano</b><div class="track"><i></i></div></div></div>
+<div class="loading hide" id="loading"><div><span class="spinner"></span><span id="loadingText">Preparando rondas</span></div></div>
+<div class="toast hide" id="toast" role="status"></div>
+
+<style>
+main{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+.bar{display:flex;align-items:center;gap:8px;min-height:56px;margin-bottom:8px}
+.bar .brand{display:flex;align-items:center;gap:10px;flex:1;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.bar .brand svg{width:30px;height:30px;color:var(--accent);--logo-ink:var(--bg)}
+.iconbtn{width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:14px;color:var(--ink)}
+.iconbtn:hover{background:var(--surface2)}
+.view{animation:rise .32s var(--ease)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.panel h2{font-size:19px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.lbl{display:block;font-weight:600;font-size:14px;color:var(--muted);margin:18px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:transparent;border:2px solid var(--line);color:var(--ink);min-height:44px;font-weight:700;border-radius:999px;padding:6px 14px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-.big{width:100%;background:var(--acc);color:#fff;font-size:18px;margin-top:16px}
-.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.chip{border:1px solid var(--line);background:var(--surface);min-height:42px;padding:6px 14px;border-radius:999px;font-weight:500;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%}
+.btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;margin-top:12px}
+.primary{background:var(--accent);color:var(--on-accent)}
+.secondary{background:var(--surface2);color:var(--ink)}
+.outline{border:1px solid var(--line);background:transparent}
 .row{display:flex;gap:10px}.row>*{flex:1}
-input{font:inherit;font-size:22px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);text-align:center}
-.code{font-family:Bungee,sans-serif;font-size:clamp(30px,10vw,40px);letter-spacing:.1em;text-align:center;color:var(--acc);margin:6px 0}
-.note{color:var(--soft);font-size:14px;margin:8px 0 0}
-.err{color:var(--acc);font-weight:700;min-height:1.5em;margin:8px 0 0}
+.err{color:var(--warn);font-weight:600;font-size:14px;min-height:1.4em;margin:8px 0 0}
+input[type=text]{font:inherit;font-size:18px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);color:var(--ink)}
+input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.switch{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;min-height:52px;border-radius:0}
+.switch span{flex:1}
+.switch small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.switch svg{color:var(--muted)}
+.knob{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.knob::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
+[aria-checked=true] .knob{background:var(--accent)}
+[aria-checked=true] .knob::after{transform:translateX(18px)}
 </style>
 <main>
-<header><div><h1>¿Quién soy?</h1><small>Duelo de dos celulares</small></div><button id="menuBtn" class="hbtn hide">Menú</button></header>
+<div class="bar"><button class="iconbtn hide" id="backBtn" aria-label="Volver"><svg class="i"><use href="#i-back"/></svg></button><div class="brand"><svg><use href="#i-logo"/></svg><span>Darenano</span></div><button class="iconbtn" id="menuBtn" aria-label="Menú"><svg class="i"><use href="#i-menu"/></svg></button></div>
 
-<section id="viewHome">
-<div class="panel">
-<h2>Nueva partida</h2>
-<span class="lbl">Modo de juego</span>
-<div class="chips" id="modes"></div>
-<p class="note" id="modeNote"></p>
-<div id="timeBox"><span class="lbl">Tiempo por turno</span><div class="chips" id="times"></div></div>
-<span class="lbl">Número de rondas</span>
-<div class="chips" id="roundCounts"></div>
-<span class="lbl">Tema</span>
-<div class="chips"><button class="chip" id="surprise" aria-pressed="false">Tema sorpresa (oculto)</button></div>
-<p class="note" id="surpriseNote">Con tema sorpresa, la app elige una categoría al azar y no la muestra. Tú eliges la dificultad.</p>
-<div id="catBox"><span class="lbl">Categorías</span><div class="chips" id="cats"></div></div>
-<span class="lbl">Dificultad</span>
-<div class="chips" id="levels"></div>
-<p class="note" id="available"></p>
-<p class="err" id="createError"></p>
-<button class="big" id="create">Crear partida</button>
-</div>
-<div class="panel">
-<h2>Unirme a una partida</h2>
-<p class="note" style="margin:0 0 10px">Escribe el código que creó tu rival.</p>
-<input id="codeInput" maxlength="8" autocomplete="off" placeholder="ABC1234" aria-label="Código de partida">
-<p class="err" id="joinError"></p>
-<button class="big" id="join">Unirme</button>
-</div>
-<button class="big ghost" id="showRules" style="color:#fff;border-color:rgba(255,255,255,.4)">Cómo se juega</button>
+<style>
+.hero{padding:18px 4px 22px}
+.hero h1{font-size:clamp(30px,8vw,40px);letter-spacing:-.03em}
+.hero p{color:var(--muted);margin:8px 0 0;font-size:17px;max-width:34ch}
+.choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:10px;box-shadow:var(--shadow);min-height:76px}
+.choice .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.choice b{display:block;font-size:17px}
+.choice small{color:var(--muted);font-weight:400;font-size:14px}
+.choice span{flex:1}
+.choice>svg:last-child{color:var(--muted)}
+.footlink{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;color:var(--muted);margin-top:10px}
+</style>
+<section id="viewHome" class="view">
+<div class="hero"><h1>Cada jugador es un misterio.</h1><p>Cada celular muestra el personaje del otro. Una pista en común y una pregunta por turno.</p></div>
+<button class="choice" data-go="create"><span class="ic"><svg class="i"><use href="#i-users"/></svg></span><span><b>Crear partida</b><small>Dos celulares, un código</small></span><svg class="i"><use href="#i-next"/></svg></button>
+<button class="choice" data-go="join"><span class="ic"><svg class="i"><use href="#i-link"/></svg></span><span><b>Unirse a una partida</b><small>Con el código del otro jugador</small></span><svg class="i"><use href="#i-next"/></svg></button>
+<button class="choice" data-go="solo"><span class="ic"><svg class="i"><use href="#i-user"/></svg></span><span><b>Jugar solo</b><small>Pistas y tres intentos por ronda</small></span><svg class="i"><use href="#i-next"/></svg></button>
+<button class="footlink" data-go="rules"><svg class="i"><use href="#i-help"/></svg>Cómo se juega</button>
 </section>
 
-<section id="viewPlayer" class="hide">
-<div class="panel" style="text-align:center">
-<h2>Código de la partida</h2>
-<div class="code" id="codeView"></div>
-<p class="note">El otro celular escribe este código en "Unirme". Así los dos tienen las mismas rondas, en el mismo orden y con los mismos ajustes.</p>
-<p id="summary" style="font-weight:700;margin:14px 0 0"></p>
-</div>
+<section id="viewSetup" class="view hide">
 <div class="panel">
-<h2>¿Qué jugador eres?</h2>
-<p class="note" style="margin:0 0 12px">Elijan números distintos.</p>
-<div class="row"><button class="big" data-player="1" style="margin:0">Jugador 1</button><button class="big" data-player="2" style="margin:0;background:var(--ink);color:var(--card)">Jugador 2</button></div>
+<h2 id="setupTitle">Nueva partida</h2>
+<p class="sub" id="setupSub"></p>
+<div id="modeBox"><span class="lbl">Modo</span><div class="chips" id="modes"></div><p class="sub" id="modeNote" style="margin-top:8px;font-size:14px"></p></div>
+<div id="timeBox"><span class="lbl">Tiempo por turno</span><div class="chips" id="times"></div></div>
+<span class="lbl">Rondas</span><div class="chips" id="roundCounts"></div>
+<span class="lbl">Tema</span>
+<div class="chips"><button class="chip" id="surprise" aria-pressed="false">Tema sorpresa</button></div>
+<p class="sub" id="surpriseNote" style="margin-top:8px;font-size:14px">La categoría se elige al azar y no se muestra. La dificultad sí se puede elegir.</p>
+<div id="catBox"><span class="lbl">Categorías</span><div class="chips" id="cats"></div></div>
+<span class="lbl">Dificultad</span><div class="chips" id="levels"></div>
+<span class="lbl">Contenido</span>
+<button class="switch" role="switch" id="setupSpoilers" aria-checked="true"><span>Sin spoilers<small>Excluye rondas que revelan detalles de la trama</small></span><i class="knob"></i></button>
+<p class="sub" id="available" style="font-size:14px"></p>
+<p class="err" id="setupError"></p>
+<button class="btn primary" id="setupStart"><svg class="i"><use href="#i-play"/></svg><span id="setupStartText">Crear partida</span></button>
 </div>
 </section>
 
 <style>
-.rules h3{font-size:16px;margin:18px 0 6px;color:var(--acc)}
-.rules ol,.rules ul{margin:0;padding-left:22px}
-.rules li{margin:4px 0}
-.pts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin-top:8px;align-items:center}
-.pts b{font-family:Bungee,sans-serif;font-size:20px;color:var(--acc);text-align:center}
+.bigcode{font-size:clamp(34px,11vw,46px);font-weight:700;letter-spacing:.14em;text-align:center;color:var(--accent);margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.steps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start}
+.steps b{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:14px;flex:none}
+.connected{display:grid;justify-items:center;text-align:center;gap:6px;padding:8px 0 4px}
+.connected .mark{width:64px;height:64px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent);animation:rise .4s var(--ease)}
+.connected .mark svg{width:34px;height:34px;stroke-width:2.4;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .15s var(--ease) forwards}
+.players{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.players span{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.players span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.summary{color:var(--muted);font-size:14px;text-align:center;margin:12px 0 0}
 </style>
-<section id="viewRules" class="hide">
+<section id="viewHost" class="view hide">
+<div class="panel" id="hostWait">
+<h2>Código de la partida</h2>
+<div class="bigcode" id="hostCode"></div>
+<ol class="steps">
+<li><b>1</b><span>En el otro celular: <strong>Unirse a una partida</strong> e ingresar este código.</span></li>
+<li><b>2</b><span>Ese celular muestra un código de confirmación de 4 caracteres, que se ingresa aquí abajo.</span></li>
+</ol>
+<span class="lbl">Código de confirmación</span>
+<input type="text" class="code" id="confirmInput" maxlength="5" autocomplete="off" placeholder="0000" aria-label="Código de confirmación">
+<p class="err" id="confirmError"></p>
+<button class="btn primary" id="confirmBtn"><svg class="i"><use href="#i-check"/></svg>Confirmar conexión</button>
+</div>
+<div class="panel hide" id="hostReady">
+<div class="connected"><span class="mark"><svg class="i"><use href="#i-check"/></svg></span><h2>Jugadores conectados</h2><div class="players"><span>Jugador 1</span><span>Jugador 2</span></div></div>
+<p class="summary" id="hostSummary"></p>
+<button class="btn primary" data-act="begin"><svg class="i"><use href="#i-play"/></svg>Empezar</button>
+</div>
+</section>
+
+<section id="viewJoin" class="view hide">
+<div class="panel" id="joinForm">
+<h2>Unirse a una partida</h2>
+<p class="sub">Código de 7 caracteres que aparece en el celular que creó la partida.</p>
+<span class="lbl">Código de la partida</span>
+<input type="text" class="code" id="codeInput" maxlength="8" autocomplete="off" placeholder="ABC1234" aria-label="Código de partida">
+<p class="err" id="joinError"></p>
+<button class="btn primary" id="joinBtn"><svg class="i"><use href="#i-link"/></svg>Unirse</button>
+</div>
+<div class="panel hide" id="joinReady">
+<div class="connected"><span class="mark"><svg class="i"><use href="#i-check"/></svg></span><h2>Conectado como Jugador 2</h2><p class="sub">Código de confirmación para el Jugador 1:</p></div>
+<div class="bigcode" id="joinConfirm"></div>
+<p class="summary" id="joinSummary"></p>
+<button class="btn primary" data-act="begin"><svg class="i"><use href="#i-play"/></svg>Empezar</button>
+</div>
+</section>
+
+<style>
+.rules h3{font-size:16px;margin:20px 0 8px;color:var(--accent)}
+.rules ul,.rules ol{margin:0;padding-left:20px}
+.rules li{margin:5px 0}
+.pts{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 10px;align-items:center;margin-top:6px}
+.pts b{background:var(--accent-soft);color:var(--accent);border-radius:10px;text-align:center;padding:4px 0;font-size:15px}
+</style>
+<section id="viewRules" class="view hide">
 <div class="panel rules">
 <h2>Cómo se juega</h2>
-<p style="margin:0">Cada jugador tiene un personaje que no conoce. Su celular le muestra el personaje del rival y una pista que comparten los dos.</p>
-<h3>Conectar los celulares</h3>
-<ol><li>Uno crea la partida y le aparece un código.</li><li>El otro escribe ese código en "Unirme".</li><li>Cada uno elige un número distinto: Jugador 1 o Jugador 2.</li><li>Los dos marcan en su celular lo que pasa en cada turno, para llevar el mismo puntaje.</li></ol>
-<h3>Modo por turnos</h3>
-<ul><li>En tu turno haces una pregunta de sí o no y tienes un intento para adivinar tu personaje.</li><li>Si fallas, pasa el turno a tu rival. Se sigue así hasta que uno adivine.</li><li>El primero en adivinar gana 1 punto.</li><li>Entonces el otro puede hacer todas las preguntas que quiera seguidas, pero tiene un solo intento: si adivina gana medio punto, si falla no gana nada.</li></ul>
-<h3>Modo contrarreloj</h3>
-<ul><li>Cada turno tiene un tiempo máximo. En ese tiempo puedes hacer todas las preguntas que quieras y tienes un solo intento para adivinar.</li><li>Si fallas o se acaba el tiempo, pasa el turno a tu rival.</li><li>El primero en adivinar gana 1 punto. El otro tiene un último turno con tiempo y un intento: si adivina gana medio punto.</li></ul>
-<h3>Si alguien se rinde</h3>
-<ul><li>Quien se rinde no gana puntos en esa ronda y ve su personaje.</li><li>El rival puede preguntar lo que quiera y tiene un intento: si adivina gana 1 punto.</li></ul>
-<h3>Puntos</h3>
-<div class="pts"><b>1</b><span>Adivinar primero</span><b>½</b><span>Adivinar en el último intento</span><b>1</b><span>Adivinar después de que el rival se rinde</span></div>
-<p class="note">Cada ronda empieza un jugador distinto: el Jugador 1 en las rondas impares y el Jugador 2 en las pares.</p>
-<button class="big" id="closeRules">Entendido</button>
+<p class="sub">Cada jugador tiene un personaje que desconoce. Su celular muestra el personaje del otro y una pista que comparten los dos.</p>
+<h3>Conexión</h3>
+<ol><li>Un celular crea la partida y muestra un código.</li><li>El otro ingresa ese código en "Unirse a una partida" y recibe un código de confirmación.</li><li>Ese código se ingresa en el primer celular para confirmar la conexión.</li><li>En cada turno, ambos celulares registran lo que ocurre para llevar el mismo puntaje.</li></ol>
+<h3>Por turnos</h3>
+<ul><li>Cada turno permite una pregunta de sí o no y un intento para adivinar.</li><li>Un intento fallido pasa el turno al otro jugador, hasta que alguien adivine.</li><li>Quien adivina primero gana 1 punto.</li><li>El otro jugador puede hacer todas las preguntas que quiera seguidas, con un solo intento: si acierta suma medio punto.</li></ul>
+<h3>Contrarreloj</h3>
+<ul><li>Cada turno tiene un tiempo máximo con preguntas libres y un solo intento.</li><li>Un fallo o el fin del tiempo pasa el turno.</li><li>Adivinar primero vale 1 punto. El otro jugador tiene un último turno con tiempo: si acierta suma medio punto.</li></ul>
+<h3>Rendirse</h3>
+<ul><li>Quien se rinde no suma en esa ronda y ve su personaje.</li><li>El otro jugador tiene preguntas libres y un intento por 1 punto.</li></ul>
+<h3>Juego solo</h3>
+<ul><li>Se muestra la pista y el personaje queda oculto.</li><li>Hay tres intentos y cuatro pistas extra. Cada pista o intento fallido resta medio punto a los 3 iniciales.</li></ul>
+<h3>Puntos en partidas de dos</h3>
+<div class="pts"><b>1</b><span>Adivinar primero</span><b>½</b><span>Acertar en el último intento</span><b>1</b><span>Acertar después de una rendición</span></div>
+<button class="btn primary" id="closeRules">Entendido</button>
 </div>
 </section>
 
 <style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-weight:900;flex-wrap:wrap}
-.score{display:flex;gap:8px}
-.score span{background:rgba(255,255,255,.14);border-radius:12px;padding:6px 12px}
-.score b{color:var(--sun);font-size:20px;margin-left:6px}
-.hint{background:var(--sun);color:#10232a;border-radius:22px;padding:16px 20px;margin-bottom:14px}
-.hint small{font-weight:900;font-size:13px;opacity:.75}
-.hint p{margin:2px 0 0;font-size:clamp(20px,5.5vw,26px);font-weight:900;line-height:1.2}
-.card{background:var(--card);color:var(--ink);border-radius:26px;padding:22px 20px;text-align:center}
-.tag{display:inline-block;font-weight:900;font-size:13px;border-radius:999px;padding:4px 12px;color:#fff}
-.avatar{width:clamp(110px,36vw,160px);aspect-ratio:1;border-radius:50%;margin:14px auto 12px;display:grid;place-items:center;font-family:Bungee,sans-serif;font-size:clamp(40px,13vw,58px);color:#fff;box-shadow:inset 0 -10px 0 rgba(0,0,0,.18)}
-.card h2{font-size:clamp(24px,7vw,34px);color:var(--ink)}
-.origin{color:var(--soft);font-weight:700;font-size:18px;margin:6px 0 0}
-.owner{font-weight:900;color:var(--soft);font-size:13px;margin:0}
-.turn{border-radius:22px;padding:16px;margin-top:14px;background:rgba(255,255,255,.1)}
-.turn.mine{background:var(--acc)}
-.turn h3{font-size:20px}
-.turn p{margin:6px 0 0;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.round{font-weight:600;color:var(--muted);font-size:14px}
+.score{display:flex;gap:6px}
+.score span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.score b{color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums;display:inline-block}
+.score b.bump{animation:bump .4s var(--ease)}
+.hint{background:var(--accent-soft);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
+.hint small{color:var(--accent);font-weight:600;font-size:13px}
+.hint p{margin:2px 0 0;font-size:clamp(20px,5.4vw,24px);font-weight:700;line-height:1.25}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 20px;text-align:center;box-shadow:var(--shadow);animation:flip .45s var(--ease)}
+.owner{color:var(--muted);font-weight:600;font-size:13px;margin:0}
+.avatar{width:clamp(104px,32vw,140px);aspect-ratio:1;border-radius:28px;margin:14px auto 12px;display:grid;place-items:center;font-size:clamp(36px,11vw,50px);font-weight:700;color:#fff;letter-spacing:-.02em}
+.card h2{font-size:clamp(23px,6.6vw,30px)}
+.origin{color:var(--muted);font-weight:500;font-size:17px;margin:4px 0 0}
+.search{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:44px;padding:8px 16px;border-radius:12px;background:var(--surface2);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.search svg{width:18px;height:18px}
+.tag{display:inline-block;margin-top:12px;font-weight:600;font-size:13px;border-radius:999px;padding:4px 12px;background:var(--surface2);color:var(--muted)}
+.turn{border-radius:var(--radius);padding:16px;margin-top:12px;background:var(--surface);border:1px solid var(--line);animation:rise .3s var(--ease)}
+.turn.mine{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.turn h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.turn h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.turn.mine h3::before{background:var(--accent)}
+.turn p{margin:6px 0 0;color:var(--muted);font-size:15px}
 .clock{display:flex;align-items:center;gap:12px;margin-top:12px}
-.clock .t{font-family:Bungee,sans-serif;font-size:34px;min-width:3.2ch}
-.bar{flex:1;height:12px;border-radius:99px;background:rgba(0,0,0,.25);overflow:hidden}
-.bar i{display:block;height:100%;width:100%;background:var(--sun);transition:width .25s linear}
+.clock .t{font-size:28px;font-weight:700;min-width:3ch;font-variant-numeric:tabular-nums}
+.meter{flex:1;height:8px;border-radius:8px;background:var(--surface2);overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:var(--accent);border-radius:8px;transition:width .25s linear}
+.clock.low .t{color:var(--warn)}.clock.low .meter i{background:var(--warn)}
 .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
 .actions .full{grid-column:1/-1}
-.ok{background:var(--ok);color:#fff}.no{background:rgba(255,255,255,.18);color:#fff}
-.quit{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
-.timeBtn{background:var(--sun);color:#10232a}
-.reveal{background:var(--card);color:var(--ink);border-radius:22px;padding:16px;margin-top:14px;text-align:center}
-.reveal b{color:var(--acc)}
-.next{width:100%;background:var(--acc);color:#fff;font-size:18px;margin-top:14px}
-.skip{width:100%;background:transparent;color:rgba(255,255,255,.75);font-weight:700;margin-top:8px}
+.actions button{display:flex;align-items:center;justify-content:center;gap:8px}
+.good{background:var(--ok);color:var(--bg)}
+.reveal{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px;text-align:center;animation:rise .3s var(--ease)}
+.reveal strong{color:var(--accent)}
+.reveal p{margin:0 0 6px;font-weight:600}
+.ghost{color:var(--muted);font-weight:500;width:100%;margin-top:6px}
 </style>
-<section id="viewGame" class="hide">
-<div class="top"><span id="roundLabel"></span><div class="score"><span>Tú<b id="myScore">0</b></span><span>Rival<b id="rivalScore">0</b></span></div></div>
-<div class="hint"><small>Pista para los dos</small><p id="hint"></p></div>
-<div class="card">
-<p class="owner">Personaje de tu rival</p>
+<section id="viewGame" class="view hide">
+<div class="top"><span class="round" id="roundLabel"></span><div class="score"><span>Tú <b id="myScore">0</b></span><span>Rival <b id="rivalScore">0</b></span></div></div>
+<div class="hint"><small>Pista en común</small><p id="hint"></p></div>
+<div class="card" id="card">
+<p class="owner">Personaje del rival</p>
 <div class="avatar" id="avatar"></div>
 <h2 id="charName"></h2>
 <p class="origin" id="charOrigin"></p>
-<p style="margin:12px 0 0"><span class="tag" id="tag"></span></p>
+<span class="tag" id="tag"></span>
+<div><a class="search" id="searchLink" target="_blank" rel="noopener"><svg class="i"><use href="#i-search"/></svg>Buscar imágenes</a></div>
 </div>
-<div class="turn" id="turn">
-<h3 id="turnTitle"></h3>
-<p id="turnText"></p>
-<div class="clock hide" id="clock"><span class="t" id="clockText"></span><div class="bar"><i id="clockBar"></i></div></div>
-<div class="actions" id="actions"></div>
-</div>
+<div class="turn" id="turn"><h3 id="turnTitle"></h3><p id="turnText"></p>
+<div class="clock hide" id="clock"><span class="t" id="clockText"></span><div class="meter"><i id="clockBar"></i></div></div>
+<div class="actions" id="actions"></div></div>
 <div class="reveal hide" id="reveal"></div>
-<button class="next hide" id="next">Siguiente ronda</button>
-<button class="skip" id="skip">Saltar esta ronda sin puntos</button>
+<button class="btn primary hide" id="next">Siguiente ronda<svg class="i"><use href="#i-next"/></svg></button>
+<button class="ghost" id="skip">Saltar ronda sin puntos</button>
 </section>
 
-<section id="viewEnd" class="hide">
+<style>
+.mystery{width:clamp(104px,32vw,140px);aspect-ratio:1;border-radius:28px;margin:14px auto 12px;display:grid;place-items:center;background:var(--surface2);color:var(--muted);font-size:54px;font-weight:700}
+.clues{list-style:none;margin:14px 0 0;padding:0;text-align:left;display:grid;gap:8px}
+.clues li{background:var(--surface2);border-radius:12px;padding:10px 12px;font-size:15px;animation:rise .3s var(--ease)}
+.clues li small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.tries{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.tries i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tries i.used{background:var(--line)}
+.guess{display:flex;gap:8px;margin-top:12px}
+.guess input{flex:1}
+.guess button{flex:none;background:var(--accent);color:var(--on-accent);padding:0 18px}
+.worth{color:var(--muted);font-size:14px;margin-top:8px;text-align:center}
+</style>
+<section id="viewSolo" class="view hide">
+<div class="top"><span class="round" id="soloRound"></span><div class="score"><span>Puntos <b id="soloScore">0</b></span></div></div>
+<div class="hint"><small>Pista</small><p id="soloHint"></p></div>
+<div class="card" id="soloCard">
+<p class="owner">Personaje oculto</p>
+<div class="mystery">?</div>
+<ul class="clues" id="clues"></ul>
+<div class="tries" id="tries"></div>
+</div>
+<div id="soloPlay">
+<form class="guess" id="guessForm"><input type="text" id="guessInput" list="names" autocomplete="off" placeholder="Nombre del personaje" aria-label="Nombre del personaje"><button type="submit" aria-label="Adivinar"><svg class="i"><use href="#i-check"/></svg></button></form>
+<datalist id="names"></datalist>
+<p class="err" id="guessError"></p>
+<div class="row"><button class="btn secondary" id="clueBtn" style="margin-top:4px"><svg class="i"><use href="#i-bulb"/></svg>Pista extra</button><button class="btn outline" id="giveUp" style="margin-top:4px"><svg class="i"><use href="#i-flag"/></svg>Rendirse</button></div>
+<p class="worth" id="worth"></p>
+</div>
+<div class="reveal hide" id="soloReveal"></div>
+<button class="btn primary hide" id="soloNext">Siguiente ronda<svg class="i"><use href="#i-next"/></svg></button>
+</section>
+
+<section id="viewEnd" class="view hide">
 <div class="panel" style="text-align:center">
-<h2>Fin de la partida</h2>
-<p id="endText" style="font-weight:700;font-size:20px"></p>
-<button class="big" id="endNew">Nueva partida</button>
+<div class="connected"><span class="mark"><svg class="i"><use href="#i-flag"/></svg></span><h2>Fin de la partida</h2></div>
+<p id="endText" style="font-weight:600;font-size:19px;margin:8px 0 0"></p>
+<button class="btn primary" data-act="home">Volver al inicio</button>
 </div>
 </section>
 
 <style>
-.menu{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:end center;z-index:9}
-.menu .panel{width:min(560px,100%);margin:0;border-radius:22px 22px 0 0;max-height:88vh;overflow:auto}
-.history{list-style:none;padding:0;margin:4px 0 0}
-.history li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
-.history b{display:block}
-.history span{color:var(--soft)}
-.menu .row{margin-top:12px}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(10,14,13,.45);animation:fade .2s}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-width:560px;margin:0 auto;background:var(--surface);border-radius:24px 24px 0 0;max-height:88vh;overflow:auto;padding:8px 18px calc(20px + env(safe-area-inset-bottom));animation:sheet .3s var(--ease);box-shadow:0 -8px 30px rgba(0,0,0,.15)}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:6px auto 10px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.sheet-head h2{font-size:20px}
+.group{border-top:1px solid var(--line);padding:12px 0}
+.ghead{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--muted);margin-bottom:10px}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.theme{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:8px;justify-items:start;font-size:14px;font-weight:500;background:var(--surface)}
+.theme[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.swatch{display:flex;width:100%;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.swatch i{flex:1}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;min-height:52px;border-radius:0;font-weight:500}
+.item svg{color:var(--muted)}
+.item span{flex:1}
+.item small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.history{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:8px}
+.history li{background:var(--surface2);border-radius:12px;padding:10px 12px;font-size:14px}
+.history b{display:block;font-weight:600}
+.history span{color:var(--muted)}
+.info{color:var(--muted);font-size:14px;margin:0}
+.danger{color:var(--warn)}.danger svg{color:var(--warn)}
 </style>
-<div class="menu hide" id="menu" role="dialog" aria-label="Menú de la partida">
-<div class="panel">
-<div class="row" style="margin:0 0 6px;align-items:center"><h2 style="margin:0">Partida <span id="menuCode" style="color:var(--acc)"></span></h2><button class="ghost" id="closeMenu" style="flex:0 0 auto">Cerrar</button></div>
-<p class="note" id="menuInfo" style="margin:0"></p>
-<div id="menuTimeBox"><span class="lbl">Tiempo por turno en este celular</span><div class="chips" id="menuTimes"></div><p class="note">Si lo cambias, pídele a tu rival que ponga el mismo.</p></div>
-<span class="lbl">Sonido y vibración</span>
-<div class="chips"><button class="chip" id="alertToggle" aria-pressed="true">Avisar cuando se acaba el tiempo</button></div>
-<span class="lbl">Rondas jugadas</span>
-<ul class="history" id="history"></ul>
-<div class="row"><button class="ghost" id="menuRules">Cómo se juega</button><button class="ghost" id="resetScore">Reiniciar puntaje</button></div>
-<button class="big" id="newGame">Nueva partida</button>
+<div class="hide" id="menu">
+<div class="scrim" id="scrim"></div>
+<div class="sheet" role="dialog" aria-label="Menú">
+<div class="grab"></div>
+<div class="sheet-head"><h2>Menú</h2><button class="iconbtn" id="closeMenu" aria-label="Cerrar"><svg class="i"><use href="#i-close"/></svg></button></div>
+<div class="group" id="gameGroup">
+<div class="ghead"><svg class="i"><use href="#i-users"/></svg>Partida actual</div>
+<p class="info" id="gameInfo"></p>
+<div id="menuTimeBox"><span class="lbl" style="margin-top:12px">Tiempo por turno en este celular</span><div class="chips" id="menuTimes"></div></div>
+<button class="item" id="historyBtn"><svg class="i"><use href="#i-list"/></svg><span>Rondas jugadas<small id="historyCount"></small></span></button>
+<ul class="history hide" id="history"></ul>
+<button class="item" id="resetScore"><svg class="i"><use href="#i-reset"/></svg><span>Reiniciar puntaje</span></button>
+<button class="item danger" id="leaveGame"><svg class="i"><use href="#i-exit"/></svg><span>Abandonar partida</span></button>
+</div>
+<div class="group">
+<div class="ghead"><svg class="i"><use href="#i-theme"/></svg>Tema visual</div>
+<div class="themes" id="themes"></div>
+</div>
+<div class="group">
+<button class="switch" role="switch" id="menuSpoilers" aria-checked="true"><svg class="i"><use href="#i-eye"/></svg><span>Sin spoilers<small id="spoilerNote"></small></span><i class="knob"></i></button>
+<button class="switch" role="switch" id="menuAlert" aria-checked="true"><svg class="i"><use href="#i-sound"/></svg><span>Aviso de fin de tiempo<small>Sonido y vibración</small></span><i class="knob"></i></button>
+<button class="item" id="menuRules"><svg class="i"><use href="#i-help"/></svg><span>Cómo se juega</span></button>
+</div>
 </div>
 </div>
 </main>
@@ -200,83 +378,134 @@ input{font:inherit;font-size:22px;font-weight:900;letter-spacing:.15em;text-tran
 {
 const DATA="__DATA__";
 const ROUNDS=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(DATA.split('').reverse().join('')),c=>c.charCodeAt(0))));
-const CATEGORIES=[['an','Anime','#e63946'],['vj','Videojuegos','#3a86ff'],['ca','Caricaturas','#f77f00'],['pe','Películas','#8a5a44'],['co','Cómics','#2a9d8f'],['ma','Mascotas de marcas','#d6336c'],['se','Series','#6c757d']];
+const CATEGORIES=[['an','Anime'],['vj','Videojuegos'],['ca','Caricaturas'],['pe','Películas'],['co','Cómics'],['ma','Mascotas de marcas'],['se','Series']];
 const LEVELS=[[1,'Fácil'],[2,'Media'],[3,'Difícil']];
 const MODES=[[0,'Por turnos','Una pregunta y un intento por turno.'],[1,'Contrarreloj','Preguntas libres y un intento, con tiempo por turno.']];
+const THEMES=[['system','Sistema'],['light','Claro'],['dark','Oscuro'],['sand','Arena'],['slate','Pizarra']];
+const SWATCHES={light:['#f4f5f3','#ffffff','#3f6f69'],dark:['#121614','#1a1f1d','#86aaa4'],sand:['#f3efe9','#fbf9f5','#8a6b52'],slate:['#14171c','#1b2027','#93a8c6']};
 const TIMES=[30,45,60,90];
 const ROUND_COUNTS=[5,10,15,20,30,0];
 const ALPHABET='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const CODE_LENGTH=7;
-const $=id=>document.getElementById(id);
-const categoryOf=key=>CATEGORIES.find(c=>c[0]===key);
+const SOLO_BASE=3,SOLO_STEP=0.5,SOLO_TRIES=3,SOLO_CLUES=4;
+const STOPWORDS=new Set(['el','la','los','las','de','del','sr','mr','dr','senor','capitan','rey','reina','maestro','profesor','agente','jefe','conde','princesa','pato','gato','conejo','osito','mujer','hombre','doctor','senorita']);
+const SPOILER_NOTE='Excluye rondas que revelan detalles de la trama';
 const categoryKeys=CATEGORIES.map(c=>c[0]);
-const formatPoints=n=>String(n).replace('.5',',5');
+const $=id=>document.getElementById(id);
+const categoryName=key=>CATEGORIES.find(c=>c[0]===key)[1];
+const categoryColor=key=>`var(--cat-${key})`;
+const formatPoints=n=>{const whole=Math.floor(n),half=n-whole>=.5;return half?(whole?whole+'½':'½'):String(whole)};
+const toggle=(list,item)=>list.includes(item)?list.filter(x=>x!==item):[...list,item];
+const imageSearch=(name,origin)=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(`${name.replace(/\s*\(.*?\)/g,'')} ${origin}`);
+const icon=name=>`<svg class="i"><use href="#i-${name}"/></svg>`;
 
-const settings={mode:0,time:2,count:1,cats:[...categoryKeys],levels:[1,2,3],surprise:false};
-const prefs={alert:true};
-try{Object.assign(settings,JSON.parse(localStorage.getItem('whoami-settings'))||{})}catch(e){}
-try{Object.assign(prefs,JSON.parse(localStorage.getItem('whoami-prefs'))||{})}catch(e){}
-let game=null,ticker=null,view='viewHome',previousView='viewHome';
+const store={
+  get(key,fallback){try{const v=JSON.parse(localStorage.getItem('darenano-'+key));return v??fallback}catch(e){return fallback}},
+  set(key,value){try{localStorage.setItem('darenano-'+key,JSON.stringify(value))}catch(e){}},
+  drop(key){try{localStorage.removeItem('darenano-'+key)}catch(e){}}
+};
+const settings=Object.assign({mode:0,time:2,count:1,cats:[...categoryKeys],levels:[1,2,3],surprise:false},store.get('settings',{}));
+const prefs=Object.assign({theme:'system',noSpoilers:true,alert:true},store.get('prefs',{}));
+let game=store.get('game',null),ticker=null,view='viewHome',previousView='viewHome',setupKind='create',historyOpen=false,shownRound=-1;
+const saveGame=()=>game?store.set('game',game):store.drop('game');
+const saveSettings=()=>{store.set('settings',settings);store.set('prefs',prefs)};
+
+function systemIsDark(){
+  try{if(window.Android&&Android.isNightMode)return Android.isNightMode()}catch(e){}
+  return matchMedia('(prefers-color-scheme: dark)').matches;
+}
+function applyTheme(){
+  const resolved=prefs.theme==='system'?(systemIsDark()?'dark':'light'):prefs.theme;
+  document.documentElement.dataset.theme=resolved;
+  try{if(window.Android&&Android.setSystemBars)Android.setSystemBars(SWATCHES[resolved][0],resolved==='light'||resolved==='sand')}catch(e){}
+}
+window.onSystemThemeChange=()=>{if(prefs.theme==='system')applyTheme()};
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',window.onSystemThemeChange)}catch(e){}
+
+function toast(text){const t=$('toast');t.textContent=text;t.classList.remove('hide');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.add('hide'),1800)}
+function withLoading(text,action){$('loadingText').textContent=text;$('loading').classList.remove('hide');setTimeout(()=>{$('loading').classList.add('hide');action()},650)}
 
 function random(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const bitmask=(selected,all)=>all.reduce((m,x,i)=>selected.includes(x)?m|1<<i:m,0);
-
 function encode(cfg){
-  let n=cfg.seed+bitmask(cfg.cats,categoryKeys)*2**16+bitmask(cfg.levels,[1,2,3])*2**23+(cfg.surprise?2**26:0)+cfg.mode*2**27+cfg.time*2**28+cfg.count*2**30;
+  let n=cfg.seed+bitmask(cfg.cats,categoryKeys)*2**16+bitmask(cfg.levels,[1,2,3])*2**23+(cfg.surprise?2**26:0)+cfg.mode*2**27+cfg.time*2**28+cfg.count*2**30+(cfg.noSpoilers?2**33:0);
   let code='';
   for(let i=0;i<CODE_LENGTH;i++){code=ALPHABET[n%32]+code;n=Math.floor(n/32)}
   return code;
 }
+const cleanCode=raw=>raw.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/O/g,'0').replace(/I/g,'1');
 function decode(raw){
-  const code=raw.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/O/g,'0').replace(/I/g,'1');
+  const code=cleanCode(raw);
   if(code.length!==CODE_LENGTH)return null;
   let n=0;
   for(const ch of code){const v=ALPHABET.indexOf(ch);if(v<0)return null;n=n*32+v}
   const field=(shift,size)=>Math.floor(n/2**shift)%size;
   const catMask=field(16,128),levelMask=field(23,8),count=field(30,8);
   if(!catMask||!levelMask||count>=ROUND_COUNTS.length)return null;
-  return{seed:n%65536,cats:categoryKeys.filter((c,i)=>catMask>>i&1),levels:[1,2,3].filter((l,i)=>levelMask>>i&1),surprise:!!field(26,2),mode:field(27,2),time:field(28,4),count};
+  return{seed:n%65536,cats:categoryKeys.filter((c,i)=>catMask>>i&1),levels:[1,2,3].filter((l,i)=>levelMask>>i&1),surprise:!!field(26,2),mode:field(27,2),time:field(28,4),count,noSpoilers:!!field(33,2)};
 }
-function matchingRounds(cats,levels){return ROUNDS.map((r,i)=>i).filter(i=>{const r=ROUNDS[i];return levels.includes(r[0])&&(cats.includes(r[4])||cats.includes(r[7]))})}
+function confirmationFor(code){
+  let h=2166136261;
+  for(const ch of code+'darenano'){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
+  let out='';
+  for(let i=0;i<4;i++){out+=ALPHABET[h%32];h=Math.floor(h/32)}
+  return out;
+}
+function matchingRounds(cfg,cats=cfg.cats){return ROUNDS.map((r,i)=>i).filter(i=>{const r=ROUNDS[i];return cfg.levels.includes(r[0])&&(cats.includes(r[4])||cats.includes(r[7]))&&!(cfg.noSpoilers&&r[8])})}
 function buildOrder(cfg){
   const rand=random(cfg.seed*7+13);
   let cats=cfg.cats;
   if(cfg.surprise){
-    const viable=categoryKeys.filter(k=>matchingRounds([k],cfg.levels).length>=5);
+    const viable=categoryKeys.filter(k=>matchingRounds(cfg,[k]).length>=5);
     const pool=viable.length?viable:categoryKeys;
     cats=[pool[Math.floor(rand()*pool.length)]];
   }
-  const order=matchingRounds(cats,cfg.levels);
+  const order=matchingRounds(cfg,cats);
   for(let i=order.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
   const limit=ROUND_COUNTS[cfg.count];
   return limit?order.slice(0,limit):order;
 }
 function initials(name){return name.replace(/\(.*?\)/g,'').split(/[\s-]+/).filter(w=>/^[\p{L}\d]/u.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()}
-function saveGame(){try{localStorage.setItem('whoami-game',JSON.stringify(game))}catch(e){}}
-function saveSettings(){try{localStorage.setItem('whoami-settings',JSON.stringify(settings));localStorage.setItem('whoami-prefs',JSON.stringify(prefs))}catch(e){}}
+function summaryOf(cfg,total){
+  const parts=[];
+  if(!cfg.solo)parts.push(MODES[cfg.mode][1]+(cfg.mode?` de ${TIMES[cfg.time]} s`:''));
+  parts.push(`${total} rondas`);
+  parts.push(LEVELS.filter(l=>cfg.levels.includes(l[0])).map(l=>l[1]).join(', '));
+  parts.push(cfg.surprise?'Tema sorpresa':cfg.cats.length===categoryKeys.length?'Todas las categorías':cfg.cats.map(categoryName).join(', '));
+  if(cfg.noSpoilers)parts.push('Sin spoilers');
+  return parts.join(' · ');
+}
+
+const VIEWS=['viewHome','viewSetup','viewHost','viewJoin','viewRules','viewGame','viewSolo','viewEnd'];
 function show(id){
-  for(const v of['viewHome','viewPlayer','viewRules','viewGame','viewEnd'])$(v).classList.toggle('hide',v!==id);
+  for(const v of VIEWS){const el=$(v),on=v===id;if(on&&el.classList.contains('hide')){el.style.animation='none';void el.offsetWidth;el.style.animation=''}el.classList.toggle('hide',!on)}
   view=id;
-  $('menuBtn').classList.toggle('hide',!(id==='viewGame'||id==='viewEnd'));
+  $('backBtn').classList.toggle('hide',!['viewSetup','viewJoin','viewRules','viewHost'].includes(id));
   window.scrollTo(0,0);
 }
 
 const chip=(attr,value,on,label)=>`<button class="chip" ${attr}="${value}" aria-pressed="${on}">${label}</button>`;
-function renderSettings(){
+function currentConfig(){return{seed:0,cats:settings.surprise?[...categoryKeys]:settings.cats,levels:settings.levels,surprise:settings.surprise,mode:settings.mode,time:settings.time,count:settings.count,noSpoilers:prefs.noSpoilers}}
+function renderSetup(){
+  const solo=setupKind==='solo';
+  $('setupTitle').textContent=solo?'Juego solo':'Nueva partida';
+  $('setupSub').textContent=solo?'El personaje oculto se adivina con la pista, pistas extra y tres intentos.':'Los ajustes viajan dentro del código, así ambos celulares juegan igual.';
+  $('setupStartText').textContent=solo?'Empezar':'Crear partida';
+  $('modeBox').classList.toggle('hide',solo);
   $('modes').innerHTML=MODES.map(m=>chip('data-mode',m[0],settings.mode===m[0],m[1])).join('');
   $('modeNote').textContent=MODES[settings.mode][2];
-  $('timeBox').classList.toggle('hide',settings.mode!==1);
+  $('timeBox').classList.toggle('hide',solo||settings.mode!==1);
   $('times').innerHTML=TIMES.map((t,i)=>chip('data-time',i,settings.time===i,t+' s')).join('');
   $('roundCounts').innerHTML=ROUND_COUNTS.map((n,i)=>chip('data-count',i,settings.count===i,n||'Todas')).join('');
   $('surprise').setAttribute('aria-pressed',settings.surprise);
   $('surpriseNote').classList.toggle('hide',!settings.surprise);
   $('catBox').classList.toggle('hide',settings.surprise);
-  $('cats').innerHTML=CATEGORIES.map(c=>chip('data-cat',c[0],settings.cats.includes(c[0]),`<span class="dot" style="background:${c[2]}"></span>${c[1]}`)).join('');
+  $('cats').innerHTML=CATEGORIES.map(c=>chip('data-cat',c[0],settings.cats.includes(c[0]),`<i class="dot" style="background:${categoryColor(c[0])}"></i>${c[1]}`)).join('');
   $('levels').innerHTML=LEVELS.map(l=>chip('data-level',l[0],settings.levels.includes(l[0]),l[1])).join('');
-  $('available').textContent=settings.surprise?'':`Hay ${matchingRounds(settings.cats,settings.levels).length} rondas con esta combinación.`;
+  $('setupSpoilers').setAttribute('aria-checked',prefs.noSpoilers);
+  $('available').textContent=settings.surprise?'':`${matchingRounds(currentConfig()).length} rondas disponibles con esta combinación.`;
 }
-const toggle=(list,item)=>list.includes(item)?list.filter(x=>x!==item):[...list,item];
-$('viewHome').addEventListener('click',e=>{
+$('viewSetup').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;const d=b.dataset;
   if(d.mode!==undefined)settings.mode=+d.mode;
   else if(d.time!==undefined)settings.time=+d.time;
@@ -284,64 +513,79 @@ $('viewHome').addEventListener('click',e=>{
   else if(d.cat)settings.cats=toggle(settings.cats,d.cat);
   else if(d.level)settings.levels=toggle(settings.levels,+d.level);
   else if(b.id==='surprise')settings.surprise=!settings.surprise;
-  saveSettings();renderSettings();
+  saveSettings();renderSetup();
+});
+$('setupSpoilers').addEventListener('click',()=>{prefs.noSpoilers=!prefs.noSpoilers;saveSettings();renderSetup()});
+function openSetup(kind){setupKind=kind;$('setupError').textContent='';renderSetup();show('viewSetup')}
+$('setupStart').addEventListener('click',()=>{
+  $('setupError').textContent='';
+  if((!settings.surprise&&!settings.cats.length)||!settings.levels.length){$('setupError').textContent='Se necesita al menos una categoría y una dificultad.';return}
+  const cfg={...currentConfig(),seed:Math.floor(Math.random()*65536)};
+  if(!buildOrder(cfg).length){$('setupError').textContent='No hay rondas con esa combinación.';return}
+  if(setupKind==='solo')withLoading('Preparando rondas',()=>startSolo(cfg));
+  else withLoading('Creando partida',()=>startHost(cfg));
 });
 
-function startGame(cfg){
-  const order=buildOrder(cfg);
-  game={code:encode(cfg),cfg,order,player:0,index:0,me:0,rival:0,history:[],round:null,turnTime:TIMES[cfg.time],stage:'player'};
-  $('codeView').textContent=game.code;
-  const levels=LEVELS.filter(l=>cfg.levels.includes(l[0])).map(l=>l[1]).join(', ');
-  const mode=MODES[cfg.mode][1]+(cfg.mode?` (${TIMES[cfg.time]} s)`:'');
-  const topic=cfg.surprise?'Tema sorpresa':CATEGORIES.filter(c=>cfg.cats.includes(c[0])).map(c=>c[1]).join(', ');
-  $('summary').textContent=`${mode} · ${order.length} rondas · ${levels} · ${topic}`;
-  saveGame();show('viewPlayer');
-}
-$('create').addEventListener('click',()=>{
-  $('createError').textContent='';
-  if((!settings.surprise&&!settings.cats.length)||!settings.levels.length){$('createError').textContent='Elige al menos una categoría y una dificultad.';return}
-  const cfg={seed:Math.floor(Math.random()*65536),cats:settings.surprise?[...categoryKeys]:settings.cats,levels:settings.levels,surprise:settings.surprise,mode:settings.mode,time:settings.time,count:settings.count};
-  if(!buildOrder(cfg).length){$('createError').textContent='No hay rondas con esa combinación. Agrega más categorías o dificultades.';return}
-  startGame(cfg);
+function newDuel(cfg,player){return{kind:'duel',code:encode(cfg),cfg,order:buildOrder(cfg),player,index:0,me:0,rival:0,history:[],round:null,turnTime:TIMES[cfg.time],stage:'connect'}}
+function startHost(cfg){game=newDuel(cfg,1);saveGame();$('confirmInput').value='';$('confirmError').textContent='';showHostWait()}
+function showHostWait(){$('hostCode').textContent=game.code;$('hostWait').classList.remove('hide');$('hostReady').classList.add('hide');show('viewHost')}
+function showHostReady(){$('hostCode').textContent=game.code;$('hostSummary').textContent=summaryOf(game.cfg,game.order.length);$('hostWait').classList.add('hide');$('hostReady').classList.remove('hide');show('viewHost')}
+function showJoinReady(){$('joinConfirm').textContent=confirmationFor(game.code);$('joinSummary').textContent=summaryOf(game.cfg,game.order.length);$('joinForm').classList.add('hide');$('joinReady').classList.remove('hide');show('viewJoin')}
+$('confirmBtn').addEventListener('click',()=>{
+  if(cleanCode($('confirmInput').value)!==confirmationFor(game.code)){$('confirmError').textContent='El código no coincide con el del otro celular.';return}
+  withLoading('Conectando',()=>{game.stage='ready';saveGame();showHostReady()});
 });
-$('join').addEventListener('click',()=>{
+$('joinBtn').addEventListener('click',()=>{
   const cfg=decode($('codeInput').value);
   $('joinError').textContent='';
-  if(!cfg){$('joinError').textContent='Ese código no es válido. Revisa los 7 caracteres.';return}
+  if(!cfg){$('joinError').textContent='Código no válido. Son 7 caracteres.';return}
   if(!buildOrder(cfg).length){$('joinError').textContent='Ese código no tiene rondas.';return}
-  startGame(cfg);
+  withLoading('Conectando',()=>{game=newDuel(cfg,2);game.stage='ready';saveGame();showJoinReady()});
 });
-document.querySelectorAll('[data-player]').forEach(b=>b.addEventListener('click',()=>{game.player=+b.dataset.player;game.stage='playing';newRound();saveGame();render()}));
+function openJoin(){$('codeInput').value='';$('joinError').textContent='';$('joinForm').classList.remove('hide');$('joinReady').classList.add('hide');show('viewJoin')}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act],[data-go]');if(!b)return;
+  const go=b.dataset.go,act=b.dataset.act;
+  if(go==='create')openSetup('create');
+  else if(go==='solo')openSetup('solo');
+  else if(go==='join')openJoin();
+  else if(go==='rules')openRules();
+  else if(act==='begin'){game.stage='playing';newRound();saveGame();render()}
+  else if(act==='home')leave();
+});
 
 const iStart=()=>(game.index%2===0)===(game.player===1);
-function newRound(){game.round={phase:'turns',turn:iStart()?'me':'rival',first:null,quitter:null,myPoints:0,rivalPoints:0,deadline:null,expired:false}}
+function newRound(){
+  game.round=game.kind==='solo'?{clues:0,misses:0,done:false,won:false,points:0}:{phase:'turns',turn:iStart()?'me':'rival',first:null,quitter:null,myPoints:0,rivalPoints:0,deadline:null,expired:false};
+}
 
 function alertTimeUp(){
   if(!prefs.alert)return;
-  try{if(window.Android&&Android.vibrate)Android.vibrate(600);else if(navigator.vibrate)navigator.vibrate([300,120,300])}catch(e){}
+  try{if(window.Android&&Android.vibrate)Android.vibrate(500);else if(navigator.vibrate)navigator.vibrate([250,100,250])}catch(e){}
   try{
     const ctx=new(window.AudioContext||window.webkitAudioContext)();
-    [0,.22].forEach(t=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=880;gain.gain.value=.2;osc.connect(gain).connect(ctx.destination);osc.start(ctx.currentTime+t);osc.stop(ctx.currentTime+t+.16)});
+    [0,.2].forEach(t=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=660;gain.gain.setValueAtTime(.12,ctx.currentTime+t);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.18);osc.connect(gain).connect(ctx.destination);osc.start(ctx.currentTime+t);osc.stop(ctx.currentTime+t+.2)});
   }catch(e){}
 }
 function stopClock(){clearInterval(ticker);ticker=null}
-function startClock(){game.round.deadline=Date.now()+game.turnTime*1000;game.round.expired=false;saveGame();stopClock();tick();ticker=setInterval(tick,250);render()}
+function startClock(){game.round.deadline=Date.now()+game.turnTime*1000;game.round.expired=false;saveGame();stopClock();render();tick();ticker=setInterval(tick,250)}
 function tick(){
   const r=game&&game.round;
   if(!r||!r.deadline)return stopClock();
   const left=Math.max(0,(r.deadline-Date.now())/1000);
   $('clockText').textContent=Math.ceil(left)+'s';
   $('clockBar').style.width=(left/game.turnTime*100)+'%';
+  $('clock').classList.toggle('low',left<=10);
   if(left>0)return;
   stopClock();r.deadline=null;r.expired=true;alertTimeUp();
   if(r.phase==='turns')r.turn=r.turn==='me'?'rival':'me';else finishRound(false);
   saveGame();render();
 }
-
+function bump(id){const el=$(id);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 function award(who,points){if(who==='me'){game.me+=points;game.round.myPoints+=points}else{game.rival+=points;game.round.rivalPoints+=points}}
 function finishRound(guessed){const r=game.round;if(guessed)award(r.turn,r.quitter?1:0.5);r.phase='done'}
 function handle(action){
-  const r=game.round,other=r.turn==='me'?'rival':'me';
+  const r=game.round,other=r.turn==='me'?'rival':'me',scorer=r.turn;
   stopClock();r.deadline=null;r.expired=false;
   if(r.phase==='turns'){
     if(action==='guess'){r.first=r.turn;award(r.turn,1);r.phase='last';r.turn=other}
@@ -349,118 +593,190 @@ function handle(action){
     else if(action==='quit'){r.quitter=r.turn;r.phase='last';r.turn=other}
   }else finishRound(action==='guess');
   saveGame();render();
+  if(action==='guess')bump(scorer==='me'?'myScore':'rivalScore');
 }
 function actionButtons(){
   const r=game.round,mine=r.turn==='me';
-  const startBtn=game.cfg.mode===1&&!r.deadline?`<button class="timeBtn full" data-action="clock">${r.expired?'Se acabó el tiempo. ':''}Iniciar tiempo de ${mine?'tu turno':'tu rival'}</button>`:'';
-  const quitBtn=r.phase==='turns'?`<button class="quit full" data-action="quit">${mine?'Me rindo':'Mi rival se rindió'}</button>`:'';
-  return startBtn+`<button class="ok" data-action="guess">${mine?'Adiviné':'Adivinó'}</button><button class="no" data-action="miss">${mine?'Fallé':'Falló'}</button>`+quitBtn;
+  const start=game.cfg.mode===1&&!r.deadline?`<button class="secondary full" data-action="clock">${icon('clock')}${r.expired?'Tiempo agotado. ':''}Iniciar tiempo</button>`:'';
+  const quit=r.phase==='turns'?`<button class="outline full" data-action="quit">${icon('flag')}${mine?'Me rindo':'El rival se rinde'}</button>`:'';
+  return start+`<button class="good" data-action="guess">${icon('check')}${mine?'Acerté':'Acertó'}</button><button class="secondary" data-action="miss">${icon('close')}${mine?'Fallé':'Falló'}</button>`+quit;
 }
 $('actions').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='clock'?startClock():handle(b.dataset.action)});
 
 function turnTexts(r,mine,timed){
-  if(r.phase==='turns')return[mine?'Tu turno':'Turno de tu rival',timed
-    ?(mine?'Pregunta todo lo que quieras antes de que se acabe el tiempo. Tienes un intento para adivinar.':'Tu rival pregunta lo que quiera dentro del tiempo y tiene un intento.')
-    :(mine?'Haz una pregunta de sí o no y luego un intento para adivinar.':'Tu rival hace una pregunta y luego un intento para adivinar.')];
-  const reason=r.quitter?(r.quitter==='me'?'Te rendiste':'Tu rival se rindió'):(r.first==='me'?'¡Adivinaste primero! +1':'Tu rival adivinó primero y ganó 1 punto');
+  if(r.phase==='turns')return[mine?'Tu turno':'Turno del rival',timed?'Preguntas libres dentro del tiempo y un intento para adivinar.':'Una pregunta de sí o no y un intento para adivinar.'];
+  const reason=r.quitter?(r.quitter==='me'?'Rendición propia':'El rival se rindió'):(r.first==='me'?'Acierto propio, +1':'El rival acertó primero, +1');
   const prize=r.quitter?'1 punto':'medio punto';
-  return[mine?'Tu último intento':'Último intento de tu rival',mine
-    ?`${reason}. Puedes preguntar ${timed?'lo que quieras dentro del tiempo':'todo lo que quieras seguido'} y tienes un solo intento: si aciertas ganas ${prize}.`
-    :`${reason}. Tu rival puede preguntar ${timed?'lo que quiera dentro del tiempo':'todo lo que quiera seguido'} y tiene un solo intento: si acierta gana ${prize}.`];
+  return[mine?'Último intento propio':'Último intento del rival',`${reason}. ${timed?'Preguntas libres dentro del tiempo':'Preguntas libres seguidas'} y un solo intento por ${prize}.`];
 }
-function render(){
-  if(!game)return show('viewHome');
-  if(game.stage==='player'){$('codeView').textContent=game.code;return show('viewPlayer')}
-  if(game.index>=game.order.length){
-    stopClock();
-    const verdict=game.me>game.rival?'¡Ganaste!':game.me<game.rival?'Ganó tu rival.':'Empate.';
-    $('endText').textContent=`Tú ${formatPoints(game.me)} · Rival ${formatPoints(game.rival)}. ${verdict}`;
-    return show('viewEnd');
-  }
-  if(!game.round)newRound();
+function replay(id){if(shownRound!==game.index){const c=$(id);c.style.animation='none';void c.offsetWidth;c.style.animation='';shownRound=game.index}}
+function renderDuel(){
   const row=ROUNDS[game.order[game.index]],r=game.round;
-  const rivalChar=game.player===1?[row[5],row[6],row[7]]:[row[2],row[3],row[4]];
-  const myChar=game.player===1?[row[2],row[3]]:[row[5],row[6]];
-  const color=game.cfg.surprise?'#10232a':categoryOf(rivalChar[2])[2];
+  const rival=game.player===1?[row[5],row[6],row[7]]:[row[2],row[3],row[4]];
+  const own=game.player===1?[row[2],row[3]]:[row[5],row[6]];
+  const color=game.cfg.surprise?'var(--muted)':categoryColor(rival[2]);
+  show('viewGame');replay('card');
   $('roundLabel').textContent=`Ronda ${game.index+1} de ${game.order.length}`;
   $('hint').textContent=row[1];
-  $('avatar').textContent=initials(rivalChar[0]);$('avatar').style.background=color;
-  $('charName').textContent=rivalChar[0];$('charOrigin').textContent=rivalChar[1];
-  $('tag').textContent=game.cfg.surprise?'Tema sorpresa':categoryOf(rivalChar[2])[1];$('tag').style.background=color;
+  $('avatar').textContent=initials(rival[0]);$('avatar').style.background=color;
+  $('charName').textContent=rival[0];$('charOrigin').textContent=rival[1];$('searchLink').href=imageSearch(rival[0],rival[1]);
+  $('tag').textContent=game.cfg.surprise?'Tema sorpresa':categoryName(rival[2]);
   $('myScore').textContent=formatPoints(game.me);$('rivalScore').textContent=formatPoints(game.rival);
   const mine=r.turn==='me',timed=game.cfg.mode===1,done=r.phase==='done';
-  $('turn').classList.toggle('hide',done);
-  $('turn').classList.toggle('mine',mine);
+  $('turn').classList.toggle('hide',done);$('turn').classList.toggle('mine',mine);
   if(!done){const[title,text]=turnTexts(r,mine,timed);$('turnTitle').textContent=title;$('turnText').textContent=text}
   $('clock').classList.toggle('hide',!(timed&&r.deadline));
   $('actions').innerHTML=done?'':actionButtons();
   if(timed&&r.deadline&&!ticker){tick();ticker=setInterval(tick,250)}
   $('reveal').classList.toggle('hide',!done);$('next').classList.toggle('hide',!done);$('skip').classList.toggle('hide',done);
   if(done){
-    $('reveal').innerHTML='';
-    const result=document.createElement('p');
-    result.style.cssText='margin:0 0 8px;font-weight:900';
-    result.textContent=`Esta ronda: tú +${formatPoints(r.myPoints)}, tu rival +${formatPoints(r.rivalPoints)}`;
-    const line=document.createElement('div');
-    line.innerHTML='Tu personaje era <b></b>';
-    line.querySelector('b').textContent=`${myChar[0]} (${myChar[1]})`;
-    $('reveal').append(result,line);
+    $('reveal').innerHTML='<p></p><div>Personaje propio: <strong></strong></div>';
+    $('reveal').querySelector('p').textContent=`Ronda: tú +${formatPoints(r.myPoints)}, rival +${formatPoints(r.rivalPoints)}`;
+    $('reveal').querySelector('strong').textContent=`${own[0]} (${own[1]})`;
   }
-  show('viewGame');
+}
+
+function startSolo(cfg){
+  const order=buildOrder(cfg),rand=random(cfg.seed+99);
+  game={kind:'solo',cfg:{...cfg,solo:true},order,sides:order.map(()=>rand()<.5?0:1),index:0,me:0,history:[],round:null,stage:'playing'};
+  newRound();saveGame();render();
+}
+function soloTarget(){const row=ROUNDS[game.order[game.index]],s=game.sides[game.index];return{row,name:s?row[5]:row[2],origin:s?row[6]:row[3],cat:s?row[7]:row[4],partner:s?row[2]:row[5],partnerOrigin:s?row[3]:row[6]}}
+const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function distance(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function matches(guess,name){
+  const g=normalize(guess),n=normalize(name);
+  if(!g)return false;
+  if(g===n||distance(g,n)<=Math.max(1,Math.floor(n.length/7)))return true;
+  const words=n.split(' ').filter(w=>w.length>=4&&!STOPWORDS.has(w));
+  return n.includes(' ')&&words.some(w=>w===g||(w.length>=6&&distance(w,g)<=1));
+}
+const soloWorth=r=>Math.max(SOLO_STEP,SOLO_BASE-SOLO_STEP*(r.clues+r.misses));
+function clueList(t,count){
+  const letters=normalize(t.name).replace(/ /g,'');
+  return[['Comparte la pista con',`${t.partner} (${t.partnerOrigin})`],['Categoría',categoryName(t.cat)],['Aparece en',t.origin],['Inicial y largo',`${letters[0].toUpperCase()}, ${letters.length} letras`]].slice(0,count);
+}
+function fillNames(){
+  if($('names').childElementCount)return;
+  const set=new Set();ROUNDS.forEach(r=>{set.add(r[2].replace(/\s*\(.*?\)/g,''));set.add(r[5].replace(/\s*\(.*?\)/g,''))});
+  [...set].sort((a,b)=>a.localeCompare(b,'es')).forEach(n=>{const o=document.createElement('option');o.value=n;$('names').append(o)});
+}
+function renderSolo(){
+  const r=game.round,t=soloTarget();
+  show('viewSolo');replay('soloCard');fillNames();
+  $('soloRound').textContent=`Ronda ${game.index+1} de ${game.order.length}`;
+  $('soloScore').textContent=formatPoints(game.me);
+  $('soloHint').textContent=t.row[1];
+  $('clues').innerHTML='';
+  clueList(t,r.clues).forEach(([label,value])=>{const li=document.createElement('li'),s=document.createElement('small');s.textContent=label;li.append(s,document.createTextNode(value));$('clues').append(li)});
+  $('tries').innerHTML=Array.from({length:SOLO_TRIES},(_,i)=>`<i class="${i<r.misses?'used':''}"></i>`).join('');
+  $('soloPlay').classList.toggle('hide',r.done);
+  $('clueBtn').disabled=r.clues>=SOLO_CLUES;$('clueBtn').style.opacity=r.clues>=SOLO_CLUES?.45:1;
+  $('worth').textContent=`Un acierto ahora vale ${formatPoints(soloWorth(r))} puntos`;
+  $('soloReveal').classList.toggle('hide',!r.done);$('soloNext').classList.toggle('hide',!r.done);
+  if(r.done){
+    $('soloReveal').innerHTML=`<p></p><div>Era <strong></strong></div><a class="search" target="_blank" rel="noopener">${icon('search')}Buscar imágenes</a>`;
+    $('soloReveal').querySelector('a').href=imageSearch(t.name,t.origin);
+    $('soloReveal').querySelector('p').textContent=r.won?`Acierto, +${formatPoints(r.points)}`:'Sin puntos en esta ronda';
+    $('soloReveal').querySelector('strong').textContent=`${t.name} (${t.origin})`;
+  }
+}
+$('guessForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const r=game.round,t=soloTarget(),value=$('guessInput').value;
+  $('guessError').textContent='';
+  if(!value.trim()||r.done)return;
+  $('guessInput').value='';
+  if(matches(value,t.name)){r.points=soloWorth(r);game.me+=r.points;r.won=true;r.done=true;toast('Correcto')}
+  else{r.misses++;if(r.misses>=SOLO_TRIES){r.done=true;toast('Sin intentos')}else $('guessError').textContent=`No es. Quedan ${SOLO_TRIES-r.misses} intentos.`}
+  saveGame();render();
+  if(r.won)bump('soloScore');
+});
+$('clueBtn').addEventListener('click',()=>{const r=game.round;if(r.clues<SOLO_CLUES){r.clues++;saveGame();render()}});
+$('giveUp').addEventListener('click',()=>{game.round.done=true;$('guessError').textContent='';saveGame();render()});
+$('soloNext').addEventListener('click',()=>advance(false));
+
+function render(){
+  if(!game)return show('viewHome');
+  if(game.stage==='connect')return game.player===1?showHostWait():show('viewHome');
+  if(game.stage==='ready')return game.player===1?showHostReady():showJoinReady();
+  if(game.index>=game.order.length){
+    stopClock();
+    $('endText').textContent=game.kind==='solo'?`${formatPoints(game.me)} puntos en ${game.order.length} rondas.`:`Tú ${formatPoints(game.me)}, rival ${formatPoints(game.rival)}. ${game.me>game.rival?'Victoria.':game.me<game.rival?'Gana el rival.':'Empate.'}`;
+    return show('viewEnd');
+  }
+  if(!game.round)newRound();
+  game.kind==='solo'?renderSolo():renderDuel();
 }
 function advance(skipped){
   stopClock();
   const row=ROUNDS[game.order[game.index]],r=game.round;
-  if(skipped){game.me-=r.myPoints;game.rival-=r.rivalPoints;r.myPoints=0;r.rivalPoints=0}
-  game.history.push({n:game.index+1,hint:row[1],p1:`${row[2]} (${row[3]})`,p2:`${row[5]} (${row[6]})`,mine:r.myPoints,theirs:r.rivalPoints,skipped:!!skipped});
+  if(game.kind==='solo'){const t=soloTarget();game.history.push({n:game.index+1,hint:row[1],answer:`${t.name} (${t.origin})`,points:r.points})}
+  else{
+    if(skipped){game.me-=r.myPoints;game.rival-=r.rivalPoints;r.myPoints=0;r.rivalPoints=0}
+    game.history.push({n:game.index+1,hint:row[1],p1:`${row[2]} (${row[3]})`,p2:`${row[5]} (${row[6]})`,mine:r.myPoints,theirs:r.rivalPoints,skipped:!!skipped});
+  }
   game.index++;newRound();saveGame();render();
 }
 $('next').addEventListener('click',()=>advance(false));
 $('skip').addEventListener('click',()=>advance(true));
 
-function toggleMenu(open){
-  $('menu').classList.toggle('hide',!open);
-  if(!open)return;
-  $('menuCode').textContent=game.code;
-  $('menuInfo').textContent=`Eres el Jugador ${game.player}. ${MODES[game.cfg.mode][1]}. El otro celular usa el mismo código y el otro número.`;
-  $('menuTimeBox').classList.toggle('hide',game.cfg.mode!==1);
-  $('menuTimes').innerHTML=TIMES.map(t=>chip('data-menu-time',t,game.turnTime===t,t+' s')).join('');
-  $('alertToggle').setAttribute('aria-pressed',prefs.alert);
-  const list=$('history');list.innerHTML='';
-  if(!game.history.length)list.innerHTML='<li><span>Todavía no hay rondas jugadas.</span></li>';
+function renderMenu(){
+  $('themes').innerHTML=THEMES.map(([key,label])=>{
+    const sw=key==='system'?[SWATCHES.light[0],SWATCHES.dark[0],SWATCHES.light[2]]:SWATCHES[key];
+    return`<button class="theme" data-theme-key="${key}" aria-pressed="${prefs.theme===key}"><span class="swatch">${sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${label}</button>`;
+  }).join('');
+  $('menuSpoilers').setAttribute('aria-checked',prefs.noSpoilers);
+  $('menuAlert').setAttribute('aria-checked',prefs.alert);
+  const inGame=!!game&&game.stage==='playing';
+  $('gameGroup').classList.toggle('hide',!inGame);
+  $('spoilerNote').textContent=inGame?`Aplica a nuevas partidas. Partida actual: ${game.cfg.noSpoilers?'sin spoilers':'con spoilers'}.`:SPOILER_NOTE;
+  if(!inGame)return;
+  const duel=game.kind==='duel';
+  $('gameInfo').textContent=duel?`Código ${game.code} · Jugador ${game.player} · ${summaryOf(game.cfg,game.order.length)}`:`Juego solo · ${summaryOf(game.cfg,game.order.length)}`;
+  $('menuTimeBox').classList.toggle('hide',!(duel&&game.cfg.mode===1));
+  if(duel)$('menuTimes').innerHTML=TIMES.map(t=>chip('data-menu-time',t,game.turnTime===t,t+' s')).join('');
+  $('historyCount').textContent=game.history.length?`${game.history.length} jugadas`:'Ninguna todavía';
+  const list=$('history');list.classList.toggle('hide',!historyOpen||!game.history.length);list.innerHTML='';
   [...game.history].reverse().forEach(h=>{
-    const li=document.createElement('li'),title=document.createElement('b'),detail=document.createElement('span');
-    title.textContent=`Ronda ${h.n}: ${h.hint}`;
-    detail.textContent=`J1: ${h.p1} · J2: ${h.p2} · ${h.skipped?'Saltada':`Tú +${formatPoints(h.mine)}, rival +${formatPoints(h.theirs)}`}`;
-    li.append(title,detail);list.append(li);
+    const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span');
+    b.textContent=`${h.n}. ${h.hint}`;
+    s.textContent=duel?`J1: ${h.p1} · J2: ${h.p2} · ${h.skipped?'Saltada':`Tú +${formatPoints(h.mine)}, rival +${formatPoints(h.theirs)}`}`:`${h.answer} · +${formatPoints(h.points)}`;
+    li.append(b,s);list.append(li);
   });
 }
-$('menuTimes').addEventListener('click',e=>{const b=e.target.closest('[data-menu-time]');if(!b)return;game.turnTime=+b.dataset.menuTime;saveGame();toggleMenu(true)});
-$('alertToggle').addEventListener('click',()=>{prefs.alert=!prefs.alert;saveSettings();toggleMenu(true)});
+function toggleMenu(open){$('menu').classList.toggle('hide',!open);if(open){historyOpen=false;renderMenu()}}
 $('menuBtn').addEventListener('click',()=>toggleMenu(true));
 $('closeMenu').addEventListener('click',()=>toggleMenu(false));
-$('menu').addEventListener('click',e=>{if(e.target.id==='menu')toggleMenu(false)});
-$('resetScore').addEventListener('click',()=>{game.me=0;game.rival=0;game.round.myPoints=0;game.round.rivalPoints=0;game.history.forEach(h=>{h.mine=0;h.theirs=0});saveGame();toggleMenu(false);render()});
-function openRules(){previousView=view;toggleMenu(false);show('viewRules')}
-$('showRules').addEventListener('click',openRules);
+$('scrim').addEventListener('click',()=>toggleMenu(false));
+$('themes').addEventListener('click',e=>{const b=e.target.closest('[data-theme-key]');if(!b)return;prefs.theme=b.dataset.themeKey;saveSettings();applyTheme();renderMenu()});
+$('menuSpoilers').addEventListener('click',()=>{prefs.noSpoilers=!prefs.noSpoilers;saveSettings();renderMenu();if(view==='viewSetup')renderSetup()});
+$('menuAlert').addEventListener('click',()=>{prefs.alert=!prefs.alert;saveSettings();renderMenu()});
+$('menuTimes').addEventListener('click',e=>{const b=e.target.closest('[data-menu-time]');if(!b)return;game.turnTime=+b.dataset.menuTime;saveGame();renderMenu()});
+$('historyBtn').addEventListener('click',()=>{historyOpen=!historyOpen;renderMenu()});
+$('resetScore').addEventListener('click',()=>{game.me=0;game.rival=0;if(game.round){game.round.myPoints=0;game.round.rivalPoints=0;game.round.points=0}game.history.forEach(h=>{h.mine=0;h.theirs=0;h.points=0});saveGame();toggleMenu(false);render();toast('Puntaje reiniciado')});
+$('leaveGame').addEventListener('click',()=>leave());
 $('menuRules').addEventListener('click',openRules);
-$('closeRules').addEventListener('click',()=>{if(previousView==='viewGame'||previousView==='viewEnd')render();else show(previousView)});
-function resetGame(){stopClock();game=null;try{localStorage.removeItem('whoami-game')}catch(e){}toggleMenu(false);renderSettings();show('viewHome')}
-$('newGame').addEventListener('click',resetGame);
-$('endNew').addEventListener('click',resetGame);
 
-window.handleBack=()=>{
+function openRules(){previousView=view;toggleMenu(false);show('viewRules')}
+function closeRules(){if(['viewGame','viewSolo','viewEnd','viewHost','viewJoin'].includes(previousView)&&game)render();else show(previousView==='viewRules'?'viewHome':previousView)}
+$('closeRules').addEventListener('click',closeRules);
+function leave(){stopClock();game=null;saveGame();toggleMenu(false);shownRound=-1;show('viewHome')}
+function goBack(){
   if(!$('menu').classList.contains('hide')){toggleMenu(false);return true}
-  if(view==='viewRules'){$('closeRules').click();return true}
-  if(view==='viewPlayer'){resetGame();return true}
+  if(view==='viewRules'){closeRules();return true}
+  if(view==='viewSetup'||(view==='viewJoin'&&!game)){show('viewHome');return true}
+  if(view==='viewHost'||view==='viewJoin'){leave();return true}
+  if(['viewGame','viewSolo','viewEnd'].includes(view)){toggleMenu(true);return true}
   return false;
-};
-function boot(saved){
-  game=saved&&saved.code&&saved.order?saved:null;
-  if(!game){try{const stored=JSON.parse(localStorage.getItem('whoami-game'));if(stored&&stored.code&&Array.isArray(stored.order)&&stored.cfg)game=stored}catch(e){}}
-  renderSettings();render();
 }
-boot(null);
+$('backBtn').addEventListener('click',goBack);
+window.handleBack=goBack;
+
+applyTheme();
+if(game&&!(game.kind&&Array.isArray(game.order)))game=null;
+render();
+setTimeout(()=>{$('splash').classList.add('out');setTimeout(()=>$('splash').classList.add('hide'),450)},900);
 }
 </script>
 </body>
