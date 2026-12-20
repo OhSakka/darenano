@@ -1,0 +1,8 @@
+app/src/main/assets/index.html
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.DS_Store
