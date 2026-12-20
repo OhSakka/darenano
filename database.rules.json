@@ -34,8 +34,11 @@
         "chat": {
           "$round": {
             "$message": {
-              ".write": "auth != null && !data.exists() && (root.child('rooms/' + $code + '/p1').val() === auth.uid || root.child('rooms/' + $code + '/p2').val() === auth.uid)",
-              ".validate": "newData.hasChildren(['from', 't', 'text', 'at']) && newData.child('text').isString() && newData.child('text').val().length <= 120 && newData.child('t').val().matches(/^[qags]$/)"
+              ".write": "auth != null && newData.exists() && ((!data.exists() && (root.child('rooms/' + $code + '/p1').val() === auth.uid || root.child('rooms/' + $code + '/p2').val() === auth.uid)) || (data.child('t').val() === 'a' && newData.child('t').val() === 'a' && newData.child('from').val() === data.child('from').val() && newData.child('at').val() === data.child('at').val() && ((data.child('from').val() === 1 && root.child('rooms/' + $code + '/p1').val() === auth.uid) || (data.child('from').val() === 2 && root.child('rooms/' + $code + '/p2').val() === auth.uid))))",
+              ".validate": "newData.hasChildren(['from', 't', 'text', 'at']) && newData.child('text').isString() && newData.child('text').val().length <= 120 && newData.child('t').val().matches(/^[qags]$/)",
+              "edited": {
+                ".validate": "newData.isBoolean()"
+              }
             }
           }
         },
