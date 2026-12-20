@@ -14,10 +14,11 @@ def read_rounds():
         if not line.strip():
             continue
         fields = line.split("|")
-        valid = len(fields) == 8 and fields[0] in "123" and fields[4] in CATEGORIES and fields[7] in CATEGORIES
-        if not valid:
+        spoiler = len(fields) == 9 and fields[8] == "s"
+        valid = len(fields) in (8, 9) and fields[0] in "123" and fields[4] in CATEGORIES and fields[7] in CATEGORIES
+        if not valid or (len(fields) == 9 and not spoiler):
             raise SystemExit(f"rounds.txt line {number} is malformed: {line}")
-        rounds.append([int(fields[0])] + fields[1:])
+        rounds.append([int(fields[0])] + fields[1:8] + [1 if spoiler else 0])
     return rounds
 
 

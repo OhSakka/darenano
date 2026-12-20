@@ -30,7 +30,7 @@
 1|Son felinos con rayas|Tigger|Winnie Pooh|ca|Shere Khan|El libro de la selva|pe
 2|Tienen una cicatriz famosa|Harry Potter|Harry Potter|pe|Zuko|Avatar: la leyenda de Aang|ca
 2|Son huérfanos|Bruce Wayne|DC Comics|co|Naruto|Naruto|an
-2|Perdieron una mano o un brazo|Luke Skywalker|Star Wars|pe|Edward Elric|Fullmetal Alchemist|an
+2|Perdieron una mano o un brazo|Luke Skywalker|Star Wars|pe|Edward Elric|Fullmetal Alchemist|an|s
 2|Pueden cambiar de forma|Mística|X-Men|co|Ditto|Pokémon|vj
 2|No hablan con palabras|R2-D2|Star Wars|pe|Pingu|Pingu|ca
 2|Siempre usan casco|Darth Vader|Star Wars|pe|Jefe Maestro|Halo|vj
@@ -39,7 +39,7 @@
 2|Pueden estirar el cuerpo|Luffy|One Piece|an|Mr. Fantástico|Los 4 Fantásticos|co
 2|Son científicos|Rick Sánchez|Rick y Morty|ca|Doc Brown|Volver al Futuro|pe
 2|Son fantasmas|Gasparín|Gasparín|ca|Boo|Super Mario Bros.|vj
-2|Son dioses|Thor|Marvel|co|Kratos|God of War|vj
+2|Son dioses|Thor|Marvel|co|Kratos|God of War|vj|s
 2|Tienen alas|Charizard|Pokémon|vj|Campanita|Peter Pan|pe
 2|Son piratas|Jack Sparrow|Piratas del Caribe|pe|Zoro|One Piece|an
 2|Tienen el pelo blanco|Geralt de Rivia|The Witcher|vj|Kakashi Hatake|Naruto|an
@@ -52,7 +52,7 @@
 2|Pueden volverse invisibles|Mujer Invisible|Los 4 Fantásticos|co|Violeta Parr|Los Increíbles|pe
 2|Son muy rápidos|Flash|DC Comics|co|Correcaminos|Looney Tunes|ca
 2|Duermen todo el tiempo|Snorlax|Pokémon|vj|Garfield|Garfield|ca
-2|Un hechizo los transforma|Kuzco|Las locuras del emperador|pe|Fiona|Shrek|pe
+2|Un hechizo los transforma|Kuzco|Las locuras del emperador|pe|Fiona|Shrek|pe|s
 2|Tienen cola|Goku|Dragon Ball|an|Tails|Sonic the Hedgehog|vj
 2|Pelean con espada|Link|The Legend of Zelda|vj|Mulán|Mulán|pe
 2|Son verdes y pequeños|Yoda|Star Wars|pe|Plankton|Bob Esponja|ca
@@ -67,8 +67,8 @@
 3|Son esqueletos|Héctor|Coco|pe|Sans|Undertale|vj
 3|Son de color morado|Thanos|Marvel|co|Gengar|Pokémon|vj
 3|Llevan sombrero de paja|Luffy|One Piece|an|Espantapájaros|El Mago de Oz|pe
-3|Nacieron en un laboratorio|Stitch|Lilo & Stitch|pe|Cell|Dragon Ball Z|an
-3|Tienen un brazo de metal|Bucky Barnes|Marvel|co|Jax|Mortal Kombat|vj
+3|Nacieron en un laboratorio|Stitch|Lilo & Stitch|pe|Cell|Dragon Ball Z|an|s
+3|Tienen un brazo de metal|Bucky Barnes|Marvel|co|Jax|Mortal Kombat|vj|s
 3|Ayudaban en la computadora|Clippy|Microsoft Office|ma|Tux|Linux|ma
 3|Esconden su identidad|El Zorro|El Zorro|pe|Sailor Moon|Sailor Moon|an
 3|Son líderes de un equipo|Optimus Prime|Transformers|pe|Profesor X|X-Men|co
@@ -78,7 +78,7 @@
 3|Su nombre es una sola letra|L|Death Note|an|M|James Bond|pe
 3|Son abogados|Phoenix Wright|Ace Attorney|vj|She-Hulk|Marvel|co
 3|Son profesores|Koro-sensei|Assassination Classroom|an|Señorita Frizzle|El autobús mágico|ca
-3|Murieron y volvieron|Goku|Dragon Ball|an|Gandalf|El Señor de los Anillos|pe
+3|Murieron y volvieron|Goku|Dragon Ball|an|Gandalf|El Señor de los Anillos|pe|s
 3|Viajan en el tiempo|Trunks del futuro|Dragon Ball Z|an|Marty McFly|Volver al Futuro|pe
 3|Pelean con un martillo|Thor|Marvel|co|Amy Rose|Sonic the Hedgehog|vj
 3|Usan parche en el ojo|Nick Fury|Marvel|co|Big Boss|Metal Gear|vj
@@ -90,7 +90,7 @@
 3|Son cocineros|Remy|Ratatouille|pe|Sanji|One Piece|an
 3|Son de color rosa|Majin Buu|Dragon Ball Z|an|La Pantera Rosa|La Pantera Rosa|ca
 3|Su peinado desafía la gravedad|Cloud Strife|Final Fantasy VII|vj|Johnny Bravo|Johnny Bravo|ca
-3|Los crearon para reemplazar a un hijo|Pinocho|Pinocho|pe|Astro Boy|Astro Boy|an
+3|Los crearon para reemplazar a un hijo|Pinocho|Pinocho|pe|Astro Boy|Astro Boy|an|s
 3|Tienen un rival eterno|Wile E. Coyote|Looney Tunes|ca|Vegeta|Dragon Ball|an
 3|Usan bastón|Rafiki|El Rey León|pe|Maestro Roshi|Dragon Ball|an
 3|Su nombre viene de una fruta o comida|Krilin|Dragon Ball|an|Peach|Super Mario Bros.|vj
@@ -99,11 +99,11 @@
 3|Son famosos por un grito|Tarzán|Tarzán|pe|Goku|Dragon Ball|an
 3|Sus ojos brillan en la oscuridad|Terminator|Terminator|pe|Jawa|Star Wars|pe
 3|Son tan antiguos como el mundo|Unicron|Transformers|pe|Arceus|Pokémon|vj
-3|Fueron humanos convertidos en máquina|RoboCop|RoboCop|pe|Cyborg|DC Comics|co
+3|Fueron humanos convertidos en máquina|RoboCop|RoboCop|pe|Cyborg|DC Comics|co|s
 3|Tienen un amigo imaginario|Calvin|Calvin y Hobbes|co|Bing Bong|Intensamente|pe
 3|Llevan una bufanda icónica|Doctor Who (4.º)|Doctor Who|se|Mikasa Ackerman|Attack on Titan|an
 3|Su color es el naranja|Naranjito|Mundial España 82|ma|Garfield|Garfield|ca
-3|Pierden su forma humana con la luna|Remus Lupin|Harry Potter|pe|Gohan (Ozaru)|Dragon Ball|an
+3|Pierden su forma humana con la luna|Remus Lupin|Harry Potter|pe|Gohan (Ozaru)|Dragon Ball|an|s
 3|Representan una galleta o un dulce|Hombre de jengibre|Shrek|pe|Comegalletas|Plaza Sésamo|se
 1|Tienen orejas puntiagudas|Pikachu|Pokémon|vj|Legolas|El Señor de los Anillos|pe
 1|Son de color naranja|Nemo|Buscando a Nemo|pe|Charmander|Pokémon|vj
@@ -137,7 +137,7 @@
 2|Viven su aventura con un hermano|Mario|Super Mario Bros.|vj|Edward Elric|Fullmetal Alchemist|an
 2|Pelean con escudo|Capitán América|Marvel|co|Link|The Legend of Zelda|vj
 2|Usan arco y flecha|Katniss Everdeen|Los juegos del hambre|pe|Ojo de Halcón|Marvel|co
-2|Perdieron a su mamá al inicio de su historia|Bambi|Bambi|pe|Eren Yeager|Attack on Titan|an
+2|Perdieron a su mamá al inicio de su historia|Bambi|Bambi|pe|Eren Yeager|Attack on Titan|an|s
 2|Conceden deseos|Genio|Aladdín|pe|Shenlong|Dragon Ball|an
 2|Pilotean su propia nave|Han Solo|Star Wars|pe|Fox McCloud|Star Fox|vj
 2|Son reinas malvadas|Reina Malvada|Blancanieves|pe|Reina de Corazones|Alicia en el País de las Maravillas|pe
@@ -168,8 +168,8 @@
 3|Su nombre es un mes o una estación|Abril O'Neil|Las Tortugas Ninja|ca|Summer Smith|Rick y Morty|ca
 3|Su sombrero es un arma|Kung Lao|Mortal Kombat|vj|Oddjob|James Bond|pe
 3|Nunca crecen|Peter Pan|Peter Pan|pe|Bart Simpson|Los Simpson|ca
-3|Mueren y siempre vuelven|Deadpool|Marvel|co|Kenny McCormick|South Park|ca
-3|Su hermano o pariente cercano es su enemigo|Mufasa|El Rey León|pe|Thor|Marvel|co
+3|Mueren y siempre vuelven|Deadpool|Marvel|co|Kenny McCormick|South Park|ca|s
+3|Su hermano o pariente cercano es su enemigo|Mufasa|El Rey León|pe|Thor|Marvel|co|s
 3|Usan la ropa interior por fuera|Capitán Calzoncillos|Las aventuras del Capitán Calzoncillos|pe|Superman|DC Comics|co
 3|Trabajan en un restaurante|Bob Esponja|Bob Esponja|ca|Tiana|La princesa y el sapo|pe
 3|Son mitad humanos|Spock|Star Trek|se|Gohan|Dragon Ball|an
