@@ -1,15 +1,18 @@
 import base64
 import json
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+GAME = ROOT / "game"
+ASSETS = ROOT / "app" / "src" / "main" / "assets"
 CATEGORIES = {"an", "vj", "ca", "pe", "co", "ma", "se"}
-OUTPUT = ROOT / "app" / "src" / "main" / "assets" / "index.html"
+FIREBASE_KEYS = {"apiKey", "authDomain", "databaseURL", "projectId", "appId"}
 
 
 def read_rounds():
     rounds = []
-    lines = (ROOT / "game" / "rounds.txt").read_text(encoding="utf-8").splitlines()
+    lines = (GAME / "rounds.txt").read_text(encoding="utf-8").splitlines()
     for number, line in enumerate(lines, 1):
         if not line.strip():
             continue
@@ -27,12 +30,28 @@ def encode(rounds):
     return base64.b64encode(payload).decode("ascii")[::-1]
 
 
+def read_firebase_config():
+    path = GAME / "firebase-config.json"
+    if not path.exists():
+        return "null"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    missing = FIREBASE_KEYS - config.keys()
+    if missing:
+        raise SystemExit(f"firebase-config.json is missing: {', '.join(sorted(missing))}")
+    return json.dumps(config, separators=(",", ":"))
+
+
 def main():
     rounds = read_rounds()
-    template = (ROOT / "game" / "template.html").read_text(encoding="utf-8")
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(template.replace("__DATA__", encode(rounds)), encoding="utf-8")
-    print(f"{len(rounds)} rounds -> {OUTPUT.relative_to(ROOT)}")
+    firebase = read_firebase_config()
+    page = (GAME / "template.html").read_text(encoding="utf-8")
+    page = page.replace("__DATA__", encode(rounds)).replace("__FIREBASE__", firebase)
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    (ASSETS / "index.html").write_text(page, encoding="utf-8")
+    for script in (GAME / "vendor").glob("*.js"):
+        shutil.copy(script, ASSETS / script.name)
+    online = "enabled" if firebase != "null" else "disabled"
+    print(f"{len(rounds)} rounds, online mode {online} -> {ASSETS.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
