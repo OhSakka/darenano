@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="30" android:translateY="30">
+        <path
+            android:fillColor="@color/icon_card_back"
+            android:pathData="M12,9h12a6,6 0,0 1,6 6v18a6,6 0,0 1,-6 6h-12a6,6 0,0 1,-6 -6v-18a6,6 0,0 1,6 -6z" />
+        <path
+            android:fillColor="@color/icon_card"
+            android:pathData="M23,6h12a7,7 0,0 1,7 7v20a7,7 0,0 1,-7 7h-12a7,7 0,0 1,-7 -7v-20a7,7 0,0 1,7 -7z" />
+        <path
+            android:pathData="M25.5,18a3.5,3.5 0,1 1,5 3.2c-1,0.5 -1.5,1.3 -1.5,2.4v0.8"
+            android:strokeWidth="2.6"
+            android:strokeColor="@color/icon_background"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M29,29.2v0.1"
+            android:strokeWidth="3"
+            android:strokeColor="@color/icon_background"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

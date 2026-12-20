@@ -5,11 +5,11 @@ plugins {
 val buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
 
 android {
-    namespace = "com.ohsakka.whoami"
+    namespace = "com.ohsakka.darenano"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.ohsakka.whoami"
+        applicationId = "com.ohsakka.darenano"
         minSdk = 26
         targetSdk = 34
         versionCode = buildNumber

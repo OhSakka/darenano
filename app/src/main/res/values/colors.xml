@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#0F4C5C</color>
-    <color name="accent">#FFC93C</color>
+    <color name="background">#F4F5F3</color>
+    <color name="accent">#3F6F69</color>
+    <color name="icon_background">#3F6F69</color>
+    <color name="icon_card">#F4F5F3</color>
+    <color name="icon_card_back">#A9C3BF</color>
 </resources>
