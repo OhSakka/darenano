@@ -7,3 +7,5 @@ local.properties
 captures/
 .DS_Store
 game/firebase-config.json
+*.keystore
+*.jks
