@@ -16,22 +16,23 @@ android {
         versionName = "1.0.$buildNumber"
     }
 
+    val keystorePath = System.getenv("KEYSTORE_FILE")
+
     signingConfigs {
-        create("personal") {
-            storeFile = file("../signing/personal.keystore")
-            storePassword = "quiensoy"
-            keyAlias = "quiensoy"
-            keyPassword = "quiensoy"
+        if (keystorePath != null) {
+            create("personal") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = "darenano"
+                keyPassword = System.getenv("KEYSTORE_PASSWORD")
+            }
         }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("personal")
-        }
-        debug {
-            signingConfig = signingConfigs.getByName("personal")
+            signingConfig = signingConfigs.findByName("personal")
         }
     }
 
