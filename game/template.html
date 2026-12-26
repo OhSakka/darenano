@@ -99,7 +99,6 @@ main{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top))
 .row{display:flex;gap:10px}.row>*{flex:1}
 .err{color:var(--warn);font-weight:600;font-size:14px;min-height:1.4em;margin:8px 0 0}
 input[type=text]{font:inherit;font-size:18px;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);color:var(--ink)}
-input::-webkit-calendar-picker-indicator{display:none!important;opacity:0}
 input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-align:center}
 .switch{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;min-height:52px;border-radius:0}
 .switch span{flex:1}
@@ -313,8 +312,7 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 <div class="tries" id="tries"></div>
 </div>
 <div id="soloPlay">
-<form class="guess" id="guessForm"><input type="text" id="guessInput" list="names" autocomplete="off" placeholder="Nombre del personaje" aria-label="Nombre del personaje"><button type="submit" aria-label="Adivinar"><svg class="i"><use href="#i-check"/></svg></button></form>
-<datalist id="names"></datalist>
+<form class="guess" id="guessForm"><input type="text" id="guessInput" data-suggest autocomplete="off" placeholder="Nombre del personaje" aria-label="Nombre del personaje"><button type="submit" aria-label="Adivinar"><svg class="i"><use href="#i-check"/></svg></button></form>
 <p class="err" id="guessError"></p>
 <div class="row"><button class="btn secondary" id="clueBtn" style="margin-top:4px"><svg class="i"><use href="#i-bulb"/></svg>Pista extra</button><button class="btn outline" id="giveUp" style="margin-top:4px"><svg class="i"><use href="#i-flag"/></svg>Rendirse</button></div>
 <p class="worth" id="worth"></p>
@@ -357,6 +355,9 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 .quick button{background:var(--surface2);min-height:44px;padding:6px}
 .quick button:first-child{background:var(--accent);color:var(--on-accent)}
 .line{display:flex;gap:8px}
+.guess,.line{position:relative}
+.suggest{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:5;display:flex;flex-direction:column;background:var(--surface2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.suggest button{flex:none;background:none;color:var(--ink);text-align:left;padding:12px 14px;border-radius:0;min-height:44px}
 .line input{flex:1}
 .line button{flex:none;background:var(--accent);color:var(--on-accent);padding:0 16px}
 .tools{display:flex;gap:8px;margin-top:8px}
@@ -761,14 +762,38 @@ function clueList(t,count){
   const letters=normalize(t.name).replace(/ /g,'');
   return[['Comparte la pista con',`${t.partner} (${t.partnerOrigin})`],['Categoría',categoryName(t.cat)],['Aparece en',t.origin],['Inicial y largo',`${letters[0].toUpperCase()}, ${letters.length} letras`]].slice(0,count);
 }
-function fillNames(){
-  if($('names').childElementCount)return;
-  const set=new Set();ROUNDS.forEach(r=>{set.add(r[2].replace(/\s*\(.*?\)/g,''));set.add(r[5].replace(/\s*\(.*?\)/g,''))});
-  [...set].sort((a,b)=>a.localeCompare(b,'es')).forEach(n=>{const o=document.createElement('option');o.value=n;$('names').append(o)});
+let characterNames=null;
+function allNames(){
+  if(!characterNames){
+    const set=new Set();ROUNDS.forEach(r=>{set.add(r[2].replace(/\s*\(.*?\)/g,''));set.add(r[5].replace(/\s*\(.*?\)/g,''))});
+    characterNames=[...set].sort((a,b)=>a.localeCompare(b,'es'));
+  }
+  return characterNames;
 }
+function closeSuggestions(){document.querySelectorAll('.suggest').forEach(box=>box.remove())}
+function suggest(input){
+  closeSuggestions();
+  const query=normalize(input.value);
+  if(query.length<2)return;
+  const found=allNames().filter(n=>` ${normalize(n)}`.includes(` ${query}`)).slice(0,4);
+  if(!found.length||(found.length===1&&normalize(found[0])===query))return;
+  const box=document.createElement('div');box.className='suggest';
+  found.forEach(n=>{const option=document.createElement('button');option.type='button';option.textContent=n;box.append(option)});
+  input.form.append(box);
+}
+document.addEventListener('input',e=>{if(e.target.matches('[data-suggest]'))suggest(e.target)});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.suggest'))e.preventDefault()});
+document.addEventListener('click',e=>{
+  const option=e.target.closest('.suggest button');
+  if(!option)return;
+  const input=option.closest('form').querySelector('input');
+  input.value=option.textContent;closeSuggestions();input.focus();
+});
+document.addEventListener('focusout',e=>{if(e.target.matches('[data-suggest]')&&!e.relatedTarget?.closest?.('.suggest'))closeSuggestions()});
+document.addEventListener('submit',closeSuggestions,true);
 function renderSolo(){
   const r=game.round,t=soloTarget();
-  show('viewSolo');replay('soloCard');fillNames();
+  show('viewSolo');replay('soloCard');closeSuggestions();
   $('soloRound').textContent=`Ronda ${game.index+1} de ${game.order.length}`;
   $('soloScore').textContent=formatPoints(game.me);
   $('soloHint').textContent=t.row[1];
@@ -1095,7 +1120,7 @@ function renderComposer(s){
   if(box.dataset.sig===sig)return;
   box.dataset.sig=sig;
   const note=(t,spin)=>`<p class="note">${spin?'<span class="spinner"></span>':''}${t}</p>`;
-  const line=(id,ph,list)=>`<form class="line" data-form="${id}"><input type="text" ${list?'list="names"':''} maxlength="120" autocomplete="off" placeholder="${ph}" aria-label="${ph}"><button type="submit" aria-label="Enviar">${icon('send')}</button></form>`;
+  const line=(id,ph,list)=>`<form class="line" data-form="${id}"><input type="text" ${list?'data-suggest':''} maxlength="120" autocomplete="off" placeholder="${ph}" aria-label="${ph}"><button type="submit" aria-label="Enviar">${icon('send')}</button></form>`;
   $('chat').classList.toggle('locked',s.phase==='done');
   if(editingKey&&s.phase!=='done'&&chatMessages[editingKey]){
     box.innerHTML=`<p class="note">${icon('edit')}<span></span></p><div class="quick"><button data-fix="Sí">Sí</button><button data-fix="No">No</button><button data-fix="A veces">A veces</button><button data-fix="No sé">No sé</button></div>${line('edit','Respuesta corregida')}<div class="tools"><button class="secondary" data-on="cancelEdit">${icon('close')}Cancelar</button></div>`;
@@ -1123,7 +1148,6 @@ function renderComposer(s){
   const askBtn=canAsk?`<button class="${composerMode==='ask'?'on':'secondary'}" data-mode="ask">${icon('help')}Preguntar</button>`:'';
   const passBtn=!timed&&s.phase==='turns'&&s.asked?`<button class="secondary" data-on="pass">${icon('next')}Pasar</button>`:'';
   box.innerHTML=field+`<div class="tools">${askBtn}<button class="${composerMode==='guess'?'on':'secondary'}" data-mode="guess">${icon('check')}Adivinar</button>${passBtn}<button class="outline" data-on="quit">${icon('flag')}</button></div>`;
-  fillNames();
 }
 $('composer').addEventListener('click',e=>{
   const b=e.target.closest('[data-on],[data-mode],[data-reply],[data-fix]');if(!b)return;
