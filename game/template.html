@@ -110,6 +110,44 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 [aria-checked=true] .knob{background:var(--accent)}
 [aria-checked=true] .knob::after{transform:translateX(18px)}
 </style>
+<style>
+.playing main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.playing .bar{flex:none;min-height:48px;margin-bottom:4px}
+.playing .view:not(.hide){flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:clip}
+.playing .view>*{flex:none}
+.playing .top{margin-bottom:8px;flex-wrap:nowrap}
+.playing .score span{padding:3px 10px;font-size:13px;white-space:nowrap}
+.playing .round{white-space:nowrap}
+.playing .score b{font-size:16px}
+.playing .hint{padding:10px 14px;margin-bottom:8px}
+.playing .hint p{font-size:18px}
+.playing .turn{padding:10px 12px;margin-top:8px}
+.playing .card.mini{padding:10px 12px;gap:10px}
+.playing .mini .avatar{width:44px;height:44px;border-radius:12px;font-size:18px}
+.playing .mini h2{font-size:18px}
+.playing .mini .origin{font-size:14px}
+.playing .mini .search{min-height:34px;padding-top:4px;padding-bottom:4px}
+.playing #viewOnline>.chat{flex:1 1 0;height:auto;min-height:64px;margin-top:8px}
+.playing .composer{margin-top:8px}
+.playing #viewGame>.card,.playing #viewSolo>.card{flex:1 1 0;min-height:110px;overflow-y:auto;padding:12px 14px}
+.playing #viewGame .avatar,.playing #viewSolo .mystery{width:72px;height:72px;border-radius:20px;margin:8px auto;font-size:30px}
+.playing #viewGame .btn{margin-top:8px}
+.playing #next{margin-top:8px}
+@media (max-height:700px){
+  .playing .hint small,.playing .turn p,.playing .card .tag,.playing #viewGame .avatar{display:none}
+  .playing .mini .avatar{display:none}
+  .playing #viewGame .search{margin-top:8px}
+  .playing .turn h3{font-size:16px}
+  .playing .hint p{font-size:16px}
+  .playing .card h2{font-size:21px}
+  .playing .quick{margin-bottom:6px}
+}
+@media (max-height:520px){
+  .playing .bar,.playing #onCard,.playing #viewSolo .mystery,.playing #viewGame .avatar{display:none}
+  .playing .hint{padding:6px 12px}
+  .playing .turn{padding:6px 10px}
+}
+</style>
 <main>
 <div class="bar"><button class="iconbtn hide" id="backBtn" aria-label="Volver"><svg class="i"><use href="#i-back"/></svg></button><div class="brand"><svg><use href="#i-logo"/></svg><span>Darenano</span></div><button class="iconbtn" id="menuBtn" aria-label="Menú"><svg class="i"><use href="#i-menu"/></svg></button></div>
 
@@ -558,6 +596,7 @@ const VIEWS=['viewHome','viewSetup','viewHost','viewJoin','viewRules','viewGame'
 function show(id){
   for(const v of VIEWS){const el=$(v),on=v===id;if(on&&el.classList.contains('hide')){el.style.animation='none';void el.offsetWidth;el.style.animation=''}el.classList.toggle('hide',!on)}
   view=id;
+  document.body.classList.toggle('playing',['viewGame','viewSolo','viewOnline'].includes(id));
   $('backBtn').classList.toggle('hide',!['viewSetup','viewJoin','viewRules','viewHost'].includes(id));
   window.scrollTo(0,0);
 }
