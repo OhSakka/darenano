@@ -135,6 +135,7 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 @media (max-height:700px){
   .playing .hint small,.playing .turn p,.playing .card .tag,.playing #viewGame .avatar{display:none}
   .playing .mini .avatar{display:none}
+  .playing .turn p.alert{display:block}
   .playing #viewGame .search{margin-top:8px}
   .playing .turn h3{font-size:16px}
   .playing .hint p{font-size:16px}
@@ -259,7 +260,7 @@ input.code{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:up
 <h3>Por turnos</h3>
 <ul><li>Cada turno permite una pregunta de sí o no y un intento para adivinar.</li><li>Un intento fallido pasa el turno al otro jugador, hasta que alguien adivine.</li><li>Quien adivina primero gana 1 punto.</li><li>El otro jugador puede hacer todas las preguntas que quiera seguidas, con un solo intento: si acierta suma medio punto.</li></ul>
 <h3>Contrarreloj</h3>
-<ul><li>Cada turno tiene un tiempo máximo con preguntas libres y un solo intento.</li><li>Un fallo o el fin del tiempo pasa el turno.</li><li>Adivinar primero vale 1 punto. El otro jugador tiene un último turno con tiempo: si acierta suma medio punto.</li></ul>
+<ul><li>Cada turno tiene un tiempo máximo con preguntas libres y un solo intento.</li><li>Un fallo pasa el turno. Al acabar el tiempo ya no se pregunta: queda adivinar o pasar.</li><li>Adivinar primero vale 1 punto. El otro jugador tiene un último turno con tiempo: si acierta suma medio punto.</li></ul>
 <h3>Rendirse</h3>
 <ul><li>Quien se rinde no suma en esa ronda y ve su personaje.</li><li>El otro jugador tiene preguntas libres y un intento por 1 punto.</li></ul>
 <h3>Juego solo</h3>
@@ -701,7 +702,6 @@ function tick(){
   $('clock').classList.toggle('low',left<=10);
   if(left>0)return;
   stopClock();r.deadline=null;r.expired=true;alertTimeUp();
-  if(r.phase==='turns')r.turn=r.turn==='me'?'rival':'me';else finishRound(false);
   saveGame();render();
 }
 function bump(id){const el=$(id);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
@@ -720,13 +720,14 @@ function handle(action){
 }
 function actionButtons(){
   const r=game.round,mine=r.turn==='me';
-  const start=game.cfg.mode===1&&!r.deadline?`<button class="secondary full" data-action="clock">${icon('clock')}${r.expired?'Tiempo agotado. ':''}Iniciar tiempo</button>`:'';
+  const start=game.cfg.mode===1&&!r.deadline&&!r.expired?`<button class="secondary full" data-action="clock">${icon('clock')}Iniciar tiempo</button>`:'';
   const quit=r.phase==='turns'?`<button class="outline full" data-action="quit">${icon('flag')}${mine?'Me rindo':'El rival se rinde'}</button>`:'';
-  return start+`<button class="good" data-action="guess">${icon('check')}${mine?'Acerté':'Acertó'}</button><button class="secondary" data-action="miss">${icon('close')}${mine?'Fallé':'Falló'}</button>`+quit;
+  return start+`<button class="good" data-action="guess">${icon('check')}${mine?'Acerté':'Acertó'}</button><button class="secondary" data-action="miss">${icon(r.expired?'next':'close')}${r.expired?'Pasar':mine?'Fallé':'Falló'}</button>`+quit;
 }
 $('actions').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;b.dataset.action==='clock'?startClock():handle(b.dataset.action)});
 
 function turnTexts(r,mine,timed){
+  if(r.expired)return[r.phase==='turns'?(mine?'Tu turno':'Turno del rival'):(mine?'Último intento propio':'Último intento del rival'),`Tiempo agotado. ${mine?'Queda adivinar o pasar':'El rival puede adivinar o pasar'}.`];
   if(r.phase==='turns')return[mine?'Tu turno':'Turno del rival',timed?'Preguntas libres dentro del tiempo y un intento para adivinar.':'Una pregunta de sí o no y un intento para adivinar.'];
   const reason=r.quitter?(r.quitter==='me'?'Rendición propia':'El rival se rindió'):(r.first==='me'?'Acierto propio, +1':'El rival acertó primero, +1');
   const prize=r.quitter?'1 punto':'medio punto';
@@ -747,7 +748,7 @@ function renderDuel(){
   $('myScore').textContent=formatPoints(game.me);$('rivalScore').textContent=formatPoints(game.rival);
   const mine=r.turn==='me',timed=game.cfg.mode===1,done=r.phase==='done';
   $('turn').classList.toggle('hide',done);$('turn').classList.toggle('mine',mine);
-  if(!done){const[title,text]=turnTexts(r,mine,timed);$('turnTitle').textContent=title;$('turnText').textContent=text}
+  if(!done){const[title,text]=turnTexts(r,mine,timed);$('turnTitle').textContent=title;$('turnText').classList.toggle('alert',!!r.expired);$('turnText').textContent=text}
   $('clock').classList.toggle('hide',!(timed&&r.deadline));
   $('actions').innerHTML=done?'':actionButtons();
   if(timed&&r.deadline&&!ticker){tick();ticker=setInterval(tick,250)}
@@ -858,8 +859,8 @@ async function connect(){
   fb.db.ref('.info/serverTimeOffset').on('value',snap=>{fb.offset=snap.val()||0});
   return fb;
 }
-function freshState(index,prev){return{index,started:prev?prev.started:false,phase:'turns',turn:index%2===0?1:2,asked:false,answered:false,first:0,quitter:0,deadline:0,s1:prev?prev.s1:0,s2:prev?prev.s2:0,r1:0,r2:0}}
-function resetTurn(s){s.asked=false;s.answered=false;s.deadline=0}
+function freshState(index,prev){return{index,started:prev?prev.started:false,phase:'turns',turn:index%2===0?1:2,asked:false,answered:false,expired:false,first:0,quitter:0,deadline:0,s1:prev?prev.s1:0,s2:prev?prev.s2:0,r1:0,r2:0}}
+function resetTurn(s){s.asked=false;s.answered=false;s.expired=false;s.deadline=0}
 function addPoints(s,p,n){s['s'+p]+=n;s['r'+p]+=n}
 function applyEvent(s,e,ctx){
   if(!s)return s;
@@ -868,7 +869,7 @@ function applyEvent(s,e,ctx){
   if(s.phase==='done')return;
   if(e.type==='timeout'){
     if(!s.deadline||s.deadline!==e.deadline||e.now<s.deadline)return;
-    if(s.phase==='turns'){s.turn=other(s.turn);resetTurn(s)}else{s.phase='done';s.deadline=0}
+    s.deadline=0;s.expired=true;
     return s;
   }
   if(e.type==='answer'){if(s.turn===e.by||!s.asked||s.answered)return;s.answered=true;return s}
@@ -877,11 +878,15 @@ function applyEvent(s,e,ctx){
     if(s.phase==='turns'){s.quitter=e.by;s.phase='last';s.turn=other(e.by);resetTurn(s)}else{s.phase='done';s.deadline=0}
     return s;
   }
-  const waiting=s.asked&&!s.answered;
-  if(e.type==='start'){if(!ctx.timed||s.deadline)return;s.deadline=e.now+ctx.turnTime*1000;return s}
-  if(ctx.timed&&!s.deadline)return;
-  if(e.type==='ask'){if(waiting)return;if(!ctx.timed&&s.phase==='turns'&&s.asked)return;s.asked=true;s.answered=false;return s}
-  if(e.type==='pass'){if(s.phase!=='turns'||waiting)return;s.turn=other(e.by);resetTurn(s);return s}
+  const waiting=s.asked&&!s.answered&&!s.expired;
+  if(e.type==='start'){if(!ctx.timed||s.deadline||s.expired)return;s.deadline=e.now+ctx.turnTime*1000;return s}
+  if(ctx.timed&&!s.deadline&&!s.expired)return;
+  if(e.type==='ask'){if(waiting||s.expired)return;if(!ctx.timed&&s.phase==='turns'&&s.asked)return;s.asked=true;s.answered=false;return s}
+  if(e.type==='pass'){
+    if(waiting)return;
+    if(s.phase==='turns'){s.turn=other(e.by);resetTurn(s)}else{if(!s.expired)return;s.phase='done';s.deadline=0}
+    return s;
+  }
   if(e.type==='guess'){
     if(waiting)return;
     if(s.phase==='turns'){
@@ -1117,13 +1122,15 @@ function renderOnline(){
     title=mine?'Tu turno':'Turno del rival';
     text=timed?'Preguntas libres dentro del tiempo y un intento para adivinar.':'Una pregunta de sí o no y un intento para adivinar.';
   }
+  if(s.expired&&!done)text=mine?'Tiempo agotado. Queda adivinar o pasar.':'Tiempo agotado. El rival puede adivinar o pasar.';
+  $('onTurnText').classList.toggle('alert',!!s.expired&&!done);
   $('onTurnTitle').textContent=title;$('onTurnText').textContent=text;
   renderComposer(s);
 }
 function renderComposer(s){
   const me=game.player,mine=s.turn===me,timed=game.cfg.mode===1,box=$('composer');
   const waiting=s.asked&&!s.answered;
-  const sig=JSON.stringify([s.index,s.phase,s.turn,s.asked,s.answered,!!s.deadline,composerMode,editingKey]);
+  const sig=JSON.stringify([s.index,s.phase,s.turn,s.asked,s.answered,!!s.deadline,!!s.expired,composerMode,editingKey]);
   if(box.dataset.sig===sig)return;
   box.dataset.sig=sig;
   const note=(t,spin)=>`<p class="note">${spin?'<span class="spinner"></span>':''}${t}</p>`;
@@ -1144,16 +1151,16 @@ function renderComposer(s){
   if(!mine){
     box.innerHTML=waiting
       ?`<div class="quick"><button data-reply="Sí">Sí</button><button data-reply="No">No</button><button data-reply="A veces">A veces</button><button data-reply="No sé">No sé</button></div>${line('answer','Otra respuesta')}`
-      :note(timed&&!s.deadline?'El rival todavía no inicia su turno':'Esperando la pregunta del rival',true);
+      :note(s.expired?'Esperando el intento del rival':timed&&!s.deadline?'El rival todavía no inicia su turno':'Esperando la pregunta del rival',true);
     return;
   }
-  if(timed&&!s.deadline){box.innerHTML=`<button class="btn primary" data-on="start">${icon('clock')}Iniciar turno</button><div class="tools"><button class="outline" data-on="quit">${icon('flag')}Rendirse</button></div>`;return}
-  if(waiting){box.innerHTML=note('Esperando la respuesta del rival',true);return}
-  const canAsk=timed||s.phase==='last'||!s.asked;
+  if(timed&&!s.deadline&&!s.expired){box.innerHTML=`<button class="btn primary" data-on="start">${icon('clock')}Iniciar turno</button><div class="tools"><button class="outline" data-on="quit">${icon('flag')}Rendirse</button></div>`;return}
+  if(waiting&&!s.expired){box.innerHTML=note('Esperando la respuesta del rival',true);return}
+  const canAsk=!s.expired&&(timed||s.phase==='last'||!s.asked);
   if(!canAsk&&composerMode==='ask')composerMode='guess';
   const field=composerMode==='guess'?line('guess','Nombre del personaje'):line('ask','Pregunta de sí o no');
   const askBtn=canAsk?`<button class="${composerMode==='ask'?'on':'secondary'}" data-mode="ask">${icon('help')}Preguntar</button>`:'';
-  const passBtn=!timed&&s.phase==='turns'&&s.asked?`<button class="secondary" data-on="pass">${icon('next')}Pasar</button>`:'';
+  const passBtn=s.expired||(!timed&&s.phase==='turns'&&s.asked)?`<button class="secondary" data-on="pass">${icon('next')}Pasar</button>`:'';
   box.innerHTML=field+`<div class="tools">${askBtn}<button class="${composerMode==='guess'?'on':'secondary'}" data-mode="guess">${icon('check')}Adivinar</button>${passBtn}<button class="outline" data-on="quit">${icon('flag')}</button></div>`;
 }
 $('composer').addEventListener('click',e=>{
