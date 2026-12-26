@@ -873,6 +873,10 @@ function applyEvent(s,e,ctx){
   }
   if(e.type==='answer'){if(s.turn===e.by||!s.asked||s.answered)return;s.answered=true;return s}
   if(s.turn!==e.by)return;
+  if(e.type==='quit'){
+    if(s.phase==='turns'){s.quitter=e.by;s.phase='last';s.turn=other(e.by);resetTurn(s)}else{s.phase='done';s.deadline=0}
+    return s;
+  }
   const waiting=s.asked&&!s.answered;
   if(e.type==='start'){if(!ctx.timed||s.deadline)return;s.deadline=e.now+ctx.turnTime*1000;return s}
   if(ctx.timed&&!s.deadline)return;
@@ -884,10 +888,6 @@ function applyEvent(s,e,ctx){
       if(e.ok){s.first=e.by;addPoints(s,e.by,1);s.phase='last'}
       s.turn=other(e.by);resetTurn(s);
     }else{if(e.ok)addPoints(s,e.by,s.quitter?1:0.5);s.phase='done';s.deadline=0}
-    return s;
-  }
-  if(e.type==='quit'){
-    if(s.phase==='turns'){s.quitter=e.by;s.phase='last';s.turn=other(e.by);resetTurn(s)}else{s.phase='done';s.deadline=0}
     return s;
   }
 }
